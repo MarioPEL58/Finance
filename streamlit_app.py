@@ -1,0 +1,291 @@
+import streamlit as st
+import pandas as pd
+import yfinance as yf
+import plotly.express as px
+
+# --------------------------------------------------
+# Config
+# --------------------------------------------------
+
+st.set_page_config(
+    page_title="Seasonality YTD",
+    layout="wide",
+)
+
+st.title("📈 Seasonality YTD")
+
+# --------------------------------------------------
+# Input ticker
+# --------------------------------------------------
+
+ticker = st.text_input(
+    "Ticker",
+    value="MSFT"
+).upper()
+
+# --------------------------------------------------
+# Barra mesi
+# --------------------------------------------------
+
+months = [
+    ("Gen", 1),
+    ("Feb", 2),
+    ("Mar", 3),
+    ("Apr", 4),
+    ("Mag", 5),
+    ("Giu", 6),
+    ("Lug", 7),
+    ("Ago", 8),
+    ("Set", 9),
+    ("Ott", 10),
+    ("Nov", 11),
+    ("Dic", 12),
+]
+
+if "selected_month" not in st.session_state:
+    st.session_state.selected_month = 12
+
+st.markdown("### Mese")
+
+selected_month = st.session_state.selected_month
+
+cols = st.columns(12)
+
+for col, (label, month_num) in zip(cols, months):
+
+    with col:
+
+        if st.button(
+            label,
+            key=f"month_{month_num}",
+            use_container_width=True,
+            type="primary" if month_num == selected_month else "secondary",
+        ):
+            st.session_state.selected_month = month_num
+            st.rerun()
+
+selected_month = st.session_state.selected_month
+
+selected_month_label = next(
+    label
+    for label, month_num in months
+    if month_num == selected_month
+)
+
+st.caption(f"Mese selezionato: {selected_month_label}")
+
+
+# --------------------------------------------------
+# Download Yahoo
+# --------------------------------------------------
+
+if ticker:
+
+    with st.spinner("Download dati Yahoo Finance..."):
+
+        close = yf.download(
+            ticker,
+            period="max",
+            auto_adjust=True,
+            progress=False,
+        )["Close"]
+        if isinstance(close, pd.DataFrame):
+            close = close.iloc[:, 0]
+
+    if close.empty:
+
+        st.error("Ticker non trovato")
+
+    else:
+
+        results = []
+
+        years = sorted(
+            close.index.year.unique()
+        )
+
+        for year in years:
+
+            close_year = close[
+                close.index.year == year
+            ]
+
+            if len(close_year) < 2:
+                continue
+
+            start_price = close_year.iloc[0]
+
+            close_month = close_year[
+                close_year.index.month <= selected_month
+            ]
+
+            if close_month.empty:
+                continue
+
+            end_price = close_month.iloc[-1]
+
+            performance = (
+                end_price / start_price - 1
+            ) * 100
+
+            results.append(
+                {
+                    "Anno": year,
+                    "Performance": round(
+                        float(performance.item()),
+                        2,
+                    ),
+                }
+            )
+
+        results_df = pd.DataFrame(results)
+
+        if results_df.empty:
+
+            st.warning(
+                "Nessun dato disponibile"
+            )
+
+        else:
+
+            # -----------------------------------
+            # KPI
+            # -----------------------------------
+
+            avg_perf = (
+                results_df["Performance"]
+                .mean()
+            )
+
+            positive_pct = (
+                (
+                    results_df["Performance"]
+                    > 0
+                ).mean()
+                * 100
+            )
+
+            best_perf = (
+                results_df["Performance"]
+                .max()
+            )
+
+            worst_perf = (
+                results_df["Performance"]
+                .min()
+            )
+
+            median_perf = (
+                results_df["Performance"]
+                .median()
+            )
+
+            start = close.iloc[0]
+            end = close.iloc[-1]
+
+            years_total = (
+                close.index[-1] - close.index[0]
+            ).days / 365.25
+
+            cagr = (
+                (end / start) ** (1 / years_total) - 1
+            ) * 100
+
+            c1, c2, c3, c4, c5, c6 = st.columns(6)
+
+            with c1:
+                st.metric(
+                    "Media",
+                    f"{avg_perf:.2f}%"
+                )
+
+            with c2:
+                st.metric(
+                    "Mediana",
+                    f"{median_perf:.2f}%"
+                )
+
+            with c3:
+                st.metric(
+                    "CAGR",
+                    f"{cagr:.2f}%"
+                )
+
+            with c4:
+                st.metric(
+                    "% Anni Positivi",
+                    f"{positive_pct:.1f}%"
+                )
+
+            with c5:
+                st.metric(
+                    "Miglior Anno",
+                    f"{best_perf:.2f}%"
+                )
+
+            with c6:
+                st.metric(
+                    "Peggior Anno",
+                    f"{worst_perf:.2f}%"
+                )
+            # -----------------------------------
+            # Grafico
+            # -----------------------------------
+
+            results_df["Colore"] = results_df["Performance"].apply(
+                lambda x: "green" if x >= 0 else "red"
+            )
+
+            fig = px.bar(
+                results_df,
+                x="Anno",
+                y="Performance",
+                color="Colore",
+                color_discrete_map={
+                    "green": "#2ca02c",
+                    "red": "#d62728",
+                },
+                title=f"{ticker} - Performance YTD fino a {selected_month_label}",
+            )
+
+            fig.add_hline(
+                y=0,
+                line_color="black",
+                line_width=1,
+            )
+
+            fig.add_hline(
+                y=avg_perf,
+                line_dash="dash",
+                line_color="#00BFFF",
+                line_width=2,
+                annotation_text=f"Media {avg_perf:.1f}%",
+                annotation_position="top right",
+            )
+
+            fig.update_layout(
+                showlegend=False,
+                height=600,
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True,
+            )
+            # -----------------------------------
+            # Tabella
+            # -----------------------------------
+
+            st.markdown("### Storico")
+
+            table_df = (
+                results_df[["Anno", "Performance"]]
+                .sort_values("Anno")
+                .set_index("Anno")
+                .T
+            )
+
+            st.dataframe(
+                table_df,
+                use_container_width=True
+            )
