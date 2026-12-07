@@ -3,6 +3,8 @@ import pandas as pd
 import yfinance as yf
 import plotly.express as px
 
+from services.parser import parse_portfolio
+
 # --------------------------------------------------
 # Config
 # --------------------------------------------------
@@ -23,19 +25,11 @@ symbol = st.text_input(
     value="MSFT"
 ).strip().upper()
 
-portfolio = []
-
-if "+" not in symbol:
-
-    portfolio.append(
-        (symbol, 1.0)
-    )
-
-else:
-
-    st.info("Parser da implementare")
-
-ticker = symbol
+try:
+    portfolio = parse_portfolio(symbol)
+except ValueError as e:
+    st.error(str(e))
+    st.stop()
 
 # --------------------------------------------------
 # Barra mesi
@@ -93,7 +87,7 @@ st.caption(f"Mese selezionato: {selected_month_label}")
 # Download Yahoo
 # --------------------------------------------------
 
-if ticker:
+if portfolio:
     with st.spinner("Download dati Yahoo Finance..."):
 
         portfolio_close = None
