@@ -18,10 +18,16 @@ st.title("📈 Seasonality YTD")
 # Input ticker
 # --------------------------------------------------
 
-ticker = st.text_input(
-    "Ticker",
+symbol = st.text_input(
+    "Ticker / Formula",
     value="MSFT"
-).upper()
+).strip().upper()
+
+if "+" in symbol:
+    st.info("Supporto portafogli in arrivo 🚀")
+    st.stop()
+
+ticker = symbol
 
 # --------------------------------------------------
 # Barra mesi
