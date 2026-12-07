@@ -23,9 +23,17 @@ symbol = st.text_input(
     value="MSFT"
 ).strip().upper()
 
-if "+" in symbol:
-    st.info("Supporto portafogli in arrivo 🚀")
-    st.stop()
+portfolio = []
+
+if "+" not in symbol:
+
+    portfolio.append(
+        (symbol, 1.0)
+    )
+
+else:
+
+    st.info("Parser da implementare")
 
 ticker = symbol
 
