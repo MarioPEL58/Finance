@@ -22,9 +22,15 @@ st.title("📈 Seasonality YTD")
 
 symbol = st.text_input(
     "Ticker / Formula",
-    value="MSFT"
+    value="MSFT",
+    help="""
+    Inserisci un ticker singolo o una formula di portafoglio.
+    """
 ).strip().upper()
 
+st.caption(
+    "Esempio: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
+)
 try:
     portfolio = parse_portfolio(symbol)
 except ValueError as e:
