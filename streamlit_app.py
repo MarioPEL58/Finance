@@ -120,6 +120,11 @@ if portfolio:
                     weighted_close,
                     fill_value=0
                 )
+            st.write(
+                ticker,
+                close.index.min(),
+                close.index.max()
+            )
         close = portfolio_close.dropna()
 
     if close.empty:
