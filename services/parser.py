@@ -48,10 +48,7 @@ def parse_portfolio(symbol):
 
             value = float(match.group(2))
 
-            weight = (
-                value
-                else value / 100
-            )
+            weight = value / 100
 
             portfolio.append(
                 (ticker, weight)
