@@ -96,40 +96,48 @@ st.caption(f"Mese selezionato: {selected_month_label}")
 if portfolio:
     with st.spinner("Download dati Yahoo Finance..."):
 
-        portfolio_close = None
+        weighted_series = []
+        
         for ticker, weight in portfolio:
+        
             close = yf.download(
                 ticker,
                 period="max",
                 auto_adjust=True,
                 progress=False,
             )["Close"]
+        
             if isinstance(close, pd.DataFrame):
                 close = close.iloc[:, 0]
+        
             if close.empty:
+        
                 st.error(
                     f"Ticker non trovato: {ticker}"
                 )
+        
                 st.stop()
+        
             close = close / close.iloc[0]
-            weighted_close = close * weight
-            if portfolio_close is None:
-                portfolio_close = weighted_close
-            else:
-                portfolio_close = portfolio_close.add(
-                    weighted_close,
-                    fill_value=0
-                )
-            # st.write(
-            #     ticker,
-            #     close.index.min(),
-            #     close.index.max()
-            # )
-            # st.write(ticker, weight)
-        close = portfolio_close.dropna()
+        
+            weighted_series.append(
+                close * weight
+            )
+        
+        portfolio_df = pd.concat(
+            weighted_series,
+            axis=1
+        )
+        
+        portfolio_df = portfolio_df.dropna()
+        
+        close = portfolio_df.sum(
+            axis=1
+        )
         # st.write(portfolio)
-        st.write(close.head(20))
-        st.write(close.describe())
+        st.write("Prima data:", close.index[0])
+        st.write("Primo valore:", close.iloc[0])
+
     if close.empty:
 
         st.error("Ticker non trovato")
