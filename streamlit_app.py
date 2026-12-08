@@ -145,7 +145,8 @@ if portfolio:
         
         st.caption(
             f"Storico comune disponibile dal "
-            f"{close.index[0]:%d/%m/%Y}"
+            f"{close.index[0]:%d/%m/%Y} → "
+            f"{close.index[-1]:%d/%m/%Y}"
         )
         
     if close.empty:
