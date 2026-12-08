@@ -3,9 +3,12 @@ import re
 
 def parse_portfolio(symbol):
 
+    symbol = symbol.strip().upper()
+
     portfolio = []
 
-    if "+" not in symbol:
+    # Ticker singolo
+    if "+" not in symbol and "*" not in symbol:
 
         portfolio.append(
             (symbol, 1.0)
@@ -20,14 +23,18 @@ def parse_portfolio(symbol):
         part = part.strip()
 
         # Formato: 60% MSFT
-        match = re.match(
+        match = re.fullmatch(
             r"(\d+(?:\.\d+)?)%\s*([A-Z0-9\.\-\^=]+)",
             part
         )
 
         if match:
 
-            weight = float(match.group(1)) / 100
+            weight = (
+                float(match.group(1))
+                / 100
+            )
+
             ticker = match.group(2)
 
             portfolio.append(
@@ -37,24 +44,31 @@ def parse_portfolio(symbol):
             continue
 
         # Formato: MSFT*60
-        match = re.match(
-            r"([A-Z0-9\.\-\^=]+)\*(\d+(?:\.\d+)?)",
-            part
-        )
+        if "*" in part:
 
-        if match:
+            try:
 
-            ticker = match.group(1)
+                ticker, value = (
+                    part.rsplit("*", 1)
+                )
 
-            value = float(match.group(2))
+                weight = (
+                    float(value)
+                    / 100
+                )
 
-            weight = value / 100
+                portfolio.append(
+                    (
+                        ticker.strip(),
+                        weight,
+                    )
+                )
 
-            portfolio.append(
-                (ticker, weight)
-            )
+                continue
 
-            continue
+            except ValueError:
+
+                pass
 
         raise ValueError(
             f"Formula non valida: {part}"
