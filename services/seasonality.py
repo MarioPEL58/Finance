@@ -197,6 +197,7 @@ def build_monthly_summary(
         "Gen", "Feb", "Mar", "Apr",
         "Mag", "Giu", "Lug", "Ago",
         "Set", "Ott", "Nov", "Dic",
+        "Totale",
     ]
 
     for month in month_columns:
