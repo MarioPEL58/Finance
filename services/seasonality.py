@@ -54,3 +54,95 @@ def build_ytd_dataframe(
         )
 
     return pd.DataFrame(results)
+
+def build_monthly_dataframe(
+    close: pd.Series,
+) -> pd.DataFrame:
+
+    rows = []
+
+    years = sorted(
+        close.index.year.unique()
+    )
+
+    first_year = close.index[0].year
+    first_month = close.index[0].month
+
+    for year in years:
+
+        if (
+            year == first_year
+            and first_month > 1
+        ):
+            continue
+
+        close_year = close[
+            close.index.year == year
+        ]
+
+        if len(close_year) < 2:
+            continue
+
+        row = {
+            "Anno": year
+        }
+
+        annual_start = close_year.iloc[0]
+        annual_end = close_year.iloc[-1]
+
+        row["Anno_Performance"] = round(
+            (
+                annual_end
+                / annual_start
+                - 1
+            ) * 100,
+            2,
+        )
+
+        for month in range(1, 13):
+
+            month_data = close_year[
+                close_year.index.month == month
+            ]
+
+            if len(month_data) < 2:
+
+                row[month] = None
+                continue
+
+            start_price = month_data.iloc[0]
+            end_price = month_data.iloc[-1]
+
+            row[month] = round(
+                (
+                    end_price
+                    / start_price
+                    - 1
+                ) * 100,
+                2,
+            )
+
+        rows.append(row)
+
+    monthly_df = pd.DataFrame(rows)
+
+    month_names = {
+        1: "Gen",
+        2: "Feb",
+        3: "Mar",
+        4: "Apr",
+        5: "Mag",
+        6: "Giu",
+        7: "Lug",
+        8: "Ago",
+        9: "Set",
+        10: "Ott",
+        11: "Nov",
+        12: "Dic",
+    }
+
+    monthly_df = monthly_df.rename(
+        columns=month_names
+    )
+
+    return monthly_df
