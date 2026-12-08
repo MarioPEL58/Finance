@@ -318,10 +318,25 @@ if portfolio:
                 width="stretch",
             )
             
+            format_dict = {
+                col: "{:.2f}%"
+                for col in monthly_df.columns
+                if col != "Anno"
+            }
+            
+            format_dict["Anno"] = "{:.0f}"
+            
+            data_columns = [
+                col
+                for col in monthly_df.columns
+                if col != "Anno"
+            ]
+            
             styled_monthly_df = (
                 monthly_df.style
-                .format("{:.2f}%")
-                .map(color_monthly_table)
+                .format(format_dict)
+                .map(color_monthly_table,
+                    subset=data_columns)
             )
             
             st.dataframe(
