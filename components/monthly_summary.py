@@ -58,7 +58,7 @@ def render_monthly_summary(summary):
     with cols[0]:
 
         st.markdown(
-            "**▲▼**"
+            "**Alti e Bassi**"
         )
 
     for i, month in enumerate(month_names):
