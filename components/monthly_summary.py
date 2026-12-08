@@ -66,9 +66,8 @@ def render_monthly_summary(summary):
         positive, negative = summary[month]
 
         with cols[i + 1]:
-            pos, neg = summary[month]
             
             st.markdown(
-                f":green[▲{int(pos)}] "
-                f":red[▼{int(neg)}]"
+                f":green[▲{int(positive)}]  "
+                f":red[▼{int(negative)}]"
             )
