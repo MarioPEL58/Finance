@@ -46,14 +46,15 @@ def render_monthly_summary_old (
 
 def render_monthly_summary(summary):
 
-    month_columns = [
-        col
-        for col in monthly_df.columns
-        if col != "Anno"
+    month_names = [
+        "Gen", "Feb", "Mar", "Apr",
+        "Mag", "Giu", "Lug", "Ago",
+        "Set", "Ott", "Nov", "Dic",
+        "Totale",
     ]
 
     cols = st.columns(
-        [1.5] + [1] * 12 + [1]
+        [1.5] + [1] * 13
     )
 
     with cols[0]:
