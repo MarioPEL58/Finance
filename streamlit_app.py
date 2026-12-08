@@ -7,6 +7,7 @@ from services.parser import parse_portfolio
 from services.seasonality import (
     build_ytd_dataframe,
     build_monthly_dataframe,
+    color_monthly_table,
 )
 
 # --------------------------------------------------
@@ -155,11 +156,6 @@ if portfolio:
         )
         
         monthly_df = build_monthly_dataframe(close)
-        # debug 
-        st.dataframe(
-            monthly_df,
-            width="stretch"
-        )
 
         if results_df.empty:
 
@@ -316,4 +312,15 @@ if portfolio:
             st.dataframe(
                 table_df,
                 use_container_width=True
+            )
+            
+            # debug 
+            styled_monthly_df = (
+                monthly_df.style
+                .format("{:.2f}%")
+                .map(color_monthly_table)
+            )
+            st.dataframe(
+                styled_monthly_df,
+                width="stretch"
             )
