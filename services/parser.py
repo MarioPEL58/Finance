@@ -50,7 +50,6 @@ def parse_portfolio(symbol):
 
             weight = (
                 value
-                if value <= 1
                 else value / 100
             )
 
