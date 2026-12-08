@@ -278,7 +278,14 @@ if portfolio:
             results_df["Colore"] = results_df["Performance"].apply(
                 lambda x: "green" if x >= 0 else "red"
             )
-
+            
+            if len(portfolio) <= 3:
+                title_name = symbol
+            else:
+                title_name = (
+                    f"Portafoglio ({len(portfolio)} strumenti)"
+                )
+                
             fig = px.bar(
                 results_df,
                 x="Anno",
@@ -288,7 +295,7 @@ if portfolio:
                     "green": "#2ca02c",
                     "red": "#d62728",
                 },
-                title=f"{symbol} - Performance YTD fino a {selected_month_label}",
+                title=f"{title_name} - Performance YTD fino a {selected_month_label}",
             )
 
             fig.add_hline(
