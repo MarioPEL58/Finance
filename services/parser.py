@@ -19,26 +19,49 @@ def parse_portfolio(symbol):
 
         part = part.strip()
 
+        # Formato: 60% MSFT
         match = re.match(
             r"(\d+(?:\.\d+)?)%\s*([A-Z0-9\.\-\^=]+)",
             part
         )
 
-        if not match:
+        if match:
 
-            raise ValueError(
-                f"Formula non valida: {part}"
+            weight = float(match.group(1)) / 100
+            ticker = match.group(2)
+
+            portfolio.append(
+                (ticker, weight)
             )
 
-        weight = (
-            float(match.group(1))
-            / 100
+            continue
+
+        # Formato: MSFT*60
+        match = re.match(
+            r"([A-Z0-9\.\-\^=]+)\*(\d+(?:\.\d+)?)",
+            part
         )
 
-        ticker = match.group(2)
+        if match:
 
-        portfolio.append(
-            (ticker, weight)
+            ticker = match.group(1)
+
+            value = float(match.group(2))
+
+            weight = (
+                value
+                if value <= 1
+                else value / 100
+            )
+
+            portfolio.append(
+                (ticker, weight)
+            )
+
+            continue
+
+        raise ValueError(
+            f"Formula non valida: {part}"
         )
 
     total_weight = sum(
