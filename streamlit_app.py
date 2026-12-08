@@ -4,6 +4,9 @@ import yfinance as yf
 import plotly.express as px
 
 from services.parser import parse_portfolio
+from services.seasonality import (
+    build_ytd_dataframe
+)
 
 # --------------------------------------------------
 # Config
@@ -145,53 +148,56 @@ if portfolio:
         st.error("Ticker non trovato")
 
     else:
-
-        results = []
-
-        years = sorted(
-            close.index.year.unique()
+        results_df = build_ytd_dataframe(
+            close,
+            selected_month
         )
-        first_year = close.index[0].year
-        first_month = close.index[0].month
+        # results = []
+
+        # years = sorted(
+        #     close.index.year.unique()
+        # )
+        # first_year = close.index[0].year
+        # first_month = close.index[0].month
         
-        for year in years:
+        # for year in years:
 
-            if (year == first_year and first_month > 1):
-                continue
+        #     if (year == first_year and first_month > 1):
+        #         continue
 
-            close_year = close[
-                close.index.year == year
-            ]
+        #     close_year = close[
+        #         close.index.year == year
+        #     ]
 
-            if len(close_year) < 2:
-                continue
+        #     if len(close_year) < 2:
+        #         continue
 
-            start_price = close_year.iloc[0]
+        #     start_price = close_year.iloc[0]
 
-            close_month = close_year[
-                close_year.index.month <= selected_month
-            ]
+        #     close_month = close_year[
+        #         close_year.index.month <= selected_month
+        #     ]
 
-            if close_month.empty:
-                continue
+        #     if close_month.empty:
+        #         continue
 
-            end_price = close_month.iloc[-1]
+        #     end_price = close_month.iloc[-1]
 
-            performance = (
-                end_price / start_price - 1
-            ) * 100
+        #     performance = (
+        #         end_price / start_price - 1
+        #     ) * 100
 
-            results.append(
-                {
-                    "Anno": year,
-                    "Performance": round(
-                        float(performance.item()),
-                        2,
-                    ),
-                }
-            )
+        #     results.append(
+        #         {
+        #             "Anno": year,
+        #             "Performance": round(
+        #                 float(performance.item()),
+        #                 2,
+        #             ),
+        #         }
+        #     )
 
-        results_df = pd.DataFrame(results)
+        # results_df = pd.DataFrame(results)
 
         if results_df.empty:
 
