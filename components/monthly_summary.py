@@ -67,27 +67,9 @@ def render_monthly_summary(summary):
 
         with cols[i + 1]:
 
+             pos, neg = summary[month]
+
             st.markdown(
-                f"""
-                <div style="
-                    text-align:center;
-                    font-size:18px;
-                    font-weight:600;
-                ">
-                    <span style="
-                        color:#00C853;
-                    ">
-                        ▲{int(positive)}
-                    </span>
-
-                    &nbsp;
-
-                    <span style="
-                        color:#FF5252;
-                    ">
-                        ▼{int(negative)}
-                    </span>
-                </div>
-                """,
-                unsafe_allow_html=True,
+                f":green[▲{int(pos)}] "
+                f":red[▼{int(neg)}]"
             )
