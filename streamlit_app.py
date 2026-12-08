@@ -134,9 +134,6 @@ if portfolio:
         close = portfolio_df.sum(
             axis=1
         )
-        # st.write(portfolio)
-        st.write("Prima data:", close.index[0])
-        st.write("Primo valore:", close.iloc[0])
 
     if close.empty:
 
