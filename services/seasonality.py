@@ -194,10 +194,9 @@ def build_monthly_summary(
     summary = {}
 
     month_columns = [
-        "Gen", "Feb", "Mar", "Apr",
-        "Mag", "Giu", "Lug", "Ago",
-        "Set", "Ott", "Nov", "Dic",
-        "Totale",
+        col
+        for col in monthly_df.columns
+        if col != "Anno"
     ]
 
     for month in month_columns:
