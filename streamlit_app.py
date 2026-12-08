@@ -346,7 +346,7 @@ if portfolio:
                 column_config={
                     "Anno": st.column_config.TextColumn(
                         "Anno",
-                        width="medium",
+                        width="small",
                     )
                 }
             )
