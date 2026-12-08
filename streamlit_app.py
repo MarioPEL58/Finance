@@ -134,7 +134,12 @@ if portfolio:
         close = portfolio_df.sum(
             axis=1
         )
-
+        
+        st.caption(
+            f"Storico comune disponibile dal "
+            f"{close.index[0]:%d/%m/%Y}"
+        )
+        
     if close.empty:
 
         st.error("Ticker non trovato")
