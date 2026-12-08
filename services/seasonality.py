@@ -140,10 +140,29 @@ def build_monthly_dataframe(
         11: "Nov",
         12: "Dic",
     }
-
+    
     monthly_df = monthly_df.rename(
         columns=month_names
     )
+    
+    monthly_df = monthly_df[
+        [
+            "Anno",
+            "Gen",
+            "Feb",
+            "Mar",
+            "Apr",
+            "Mag",
+            "Giu",
+            "Lug",
+            "Ago",
+            "Set",
+            "Ott",
+            "Nov",
+            "Dic",
+            "Totale",
+        ]
+    ]
     
     monthly_df = monthly_df.set_index("Anno")
     
