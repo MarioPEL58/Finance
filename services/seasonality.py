@@ -144,5 +144,7 @@ def build_monthly_dataframe(
     monthly_df = monthly_df.rename(
         columns=month_names
     )
-
+    
+    monthly_df = monthly_df.set_index("Anno")
+    
     return monthly_df
