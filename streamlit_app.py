@@ -10,7 +10,9 @@ from services.seasonality import (
     color_monthly_table,
     build_monthly_summary,
 )
-
+from components.monthly_summary import (
+    render_monthly_summary
+)
 # --------------------------------------------------
 # Config
 # --------------------------------------------------
@@ -326,4 +328,7 @@ if portfolio:
                 styled_monthly_df,
                 width="stretch"
             )
-            st.write(summary)
+            
+            render_monthly_summary(
+                summary
+            )
