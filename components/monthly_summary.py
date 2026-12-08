@@ -50,6 +50,7 @@ def render_monthly_summary(summary):
         "Gen", "Feb", "Mar", "Apr",
         "Mag", "Giu", "Lug", "Ago",
         "Set", "Ott", "Nov", "Dic",
+        "Totale",
     ]
 
     cols = st.columns(
