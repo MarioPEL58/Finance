@@ -315,7 +315,7 @@ if portfolio:
 
             st.dataframe(
                 table_df,
-                use_container_width=True
+                width="stretch",
             )
             
             styled_monthly_df = (
@@ -326,7 +326,8 @@ if portfolio:
             
             st.dataframe(
                 styled_monthly_df,
-                width="stretch"
+                width="stretch",
+                hide_index=True,
             )
             
             render_monthly_summary(
