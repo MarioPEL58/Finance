@@ -328,6 +328,12 @@ if portfolio:
                 styled_monthly_df,
                 width="stretch",
                 hide_index=True,
+                column_config={
+                    "Anno": st.column_config.TextColumn(
+                        "Anno",
+                        width="medium",
+                    )
+                }
             )
             
             render_monthly_summary(
