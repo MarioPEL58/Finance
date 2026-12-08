@@ -90,7 +90,7 @@ def build_monthly_dataframe(
         annual_start = close_year.iloc[0]
         annual_end = close_year.iloc[-1]
 
-        row["Anno_Performance"] = round(
+        row["Totale"] = round(
             (
                 annual_end
                 / annual_start
