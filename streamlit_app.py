@@ -125,9 +125,11 @@ if portfolio:
             #     close.index.min(),
             #     close.index.max()
             # )
-            st.write(ticker, weight)
+            # st.write(ticker, weight)
         close = portfolio_close.dropna()
-        st.write(portfolio)
+        # st.write(portfolio)
+        st.write(close.head(20))
+        st.write(close.describe())
     if close.empty:
 
         st.error("Ticker non trovato")
