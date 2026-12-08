@@ -11,7 +11,7 @@ def render_monthly_summary_old (
 
     with cols[0]:
         st.markdown(
-            "**Alti e bassi**"
+            "**▲▼**"
         )
 
     months = [
