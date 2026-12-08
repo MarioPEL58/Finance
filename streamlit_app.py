@@ -151,8 +151,13 @@ if portfolio:
         years = sorted(
             close.index.year.unique()
         )
-
+        first_year = close.index[0].year
+        first_month = close.index[0].month
+        
         for year in years:
+
+            if (year == first_year and first_month > 1):
+                continue
 
             close_year = close[
                 close.index.year == year
