@@ -167,3 +167,23 @@ def build_monthly_dataframe(
     monthly_df = monthly_df.set_index("Anno")
     
     return monthly_df
+
+def color_monthly_table(value):
+
+    if pd.isna(value):
+        return ""
+
+    if value > 0:
+        return (
+            "background-color: #0f5132;"
+            "color: white;"
+        )
+
+    if value < 0:
+        return (
+            "background-color: #842029;"
+            "color: white;"
+        )
+
+    return ""
+
