@@ -186,4 +186,32 @@ def color_monthly_table(value):
         )
 
     return ""
+    
+def build_monthly_summary(
+    monthly_df
+):
 
+    summary = {}
+
+    month_columns = [
+        "Gen", "Feb", "Mar", "Apr",
+        "Mag", "Giu", "Lug", "Ago",
+        "Set", "Ott", "Nov", "Dic",
+    ]
+
+    for month in month_columns:
+
+        positive = (
+            monthly_df[month] > 0
+        ).sum()
+
+        negative = (
+            monthly_df[month] < 0
+        ).sum()
+
+        summary[month] = (
+            positive,
+            negative,
+        )
+
+    return summary
