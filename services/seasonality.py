@@ -168,6 +168,110 @@ def build_monthly_dataframe(
     
     return monthly_df
 
+def build_cumulative_dataframe(
+    close: pd.Series,
+) -> pd.DataFrame:
+
+    rows = []
+
+    years = sorted(
+        close.index.year.unique()
+    )
+
+    first_year = close.index[0].year
+    first_month = close.index[0].month
+
+    for year in years:
+
+        if (
+            year == first_year
+            and first_month > 1
+        ):
+            continue
+
+        close_year = close[
+            close.index.year == year
+        ]
+
+        if len(close_year) < 2:
+            continue
+
+        year_start = close_year.iloc[0]
+
+        row = {
+            "Anno": year
+        }
+
+        for month in range(1, 13):
+
+            month_data = close_year[
+                close_year.index.month <= month
+            ]
+
+            if len(month_data) < 2:
+
+                row[month] = None
+                continue
+
+            end_price = month_data.iloc[-1]
+
+            perf = (
+                end_price / year_start - 1
+            ) * 100
+
+            row[month] = round(
+                float(perf),
+                2,
+            )
+
+        # totale anno
+
+        year_end = close_year.iloc[-1]
+
+        row["Totale"] = round(
+            (
+                year_end / year_start - 1
+            ) * 100,
+            2,
+        )
+
+        rows.append(row)
+
+    cumulative_df = pd.DataFrame(rows)
+
+    month_names = {
+        1: "Gen",
+        2: "Feb",
+        3: "Mar",
+        4: "Apr",
+        5: "Mag",
+        6: "Giu",
+        7: "Lug",
+        8: "Ago",
+        9: "Set",
+        10: "Ott",
+        11: "Nov",
+        12: "Dic",
+    }
+
+    cumulative_df = cumulative_df.rename(
+        columns=month_names
+    )
+
+    columns_order = [
+        "Anno",
+        "Gen", "Feb", "Mar", "Apr",
+        "Mag", "Giu", "Lug", "Ago",
+        "Set", "Ott", "Nov", "Dic",
+        "Totale",
+    ]
+
+    cumulative_df = cumulative_df[
+        columns_order
+    ]
+
+    return cumulative_df
+
 def color_monthly_table(value):
 
     if pd.isna(value):

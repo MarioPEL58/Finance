@@ -9,6 +9,7 @@ from services.seasonality import (
     build_monthly_dataframe,
     color_monthly_table,
     build_monthly_summary,
+    build_cumulative_dataframe,
 )
 from components.monthly_summary import (
     render_monthly_summary
@@ -161,6 +162,7 @@ if portfolio:
         
         monthly_df = build_monthly_dataframe(close)
         summary = build_monthly_summary(monthly_df)
+        cumulative_df = build_cumulative_dataframe(close)
 
         if results_df.empty:
 
@@ -318,30 +320,49 @@ if portfolio:
                 table_df,
                 width="stretch",
             )
-            
+
+            table_view = st.radio(
+                "Vista heatmap",
+                [
+                    "Mensile",
+                    "Cumulata",
+                ],
+                horizontal=True,
+            )
+
+            if table_view == "Mensile":
+
+                selected_df = monthly_df
+
+            else:
+
+                selected_df = cumulative_df
+
             format_dict = {
                 col: "{:.2f}%"
-                for col in monthly_df.columns
+                for col in selected_df.columns
                 if col != "Anno"
             }
-            
+
             format_dict["Anno"] = "{:.0f}"
-            
+
             data_columns = [
                 col
-                for col in monthly_df.columns
+                for col in selected_df.columns
                 if col != "Anno"
             ]
-            
-            styled_monthly_df = (
-                monthly_df.style
+
+            styled_df = (
+                selected_df.style
                 .format(format_dict)
-                .map(color_monthly_table,
-                    subset=data_columns)
+                .map(
+                    color_monthly_table,
+                    subset=data_columns,
+                )
             )
-            
+
             st.dataframe(
-                styled_monthly_df,
+                styled_df,
                 width="stretch",
                 hide_index=True,
                 column_config={
@@ -351,7 +372,7 @@ if portfolio:
                     )
                 }
             )
-            
-            render_monthly_summary(
-                summary
-            )
+            if table_view == "Mensile":
+                render_monthly_summary(
+                    summary
+                )
