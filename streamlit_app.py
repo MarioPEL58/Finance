@@ -4,6 +4,7 @@ import yfinance as yf
 import plotly.express as px
 
 from services.parser import parse_portfolio
+from services.yahoo import get_ticker_name
 from services.seasonality import (
     build_ytd_dataframe,
     build_monthly_dataframe,
@@ -260,7 +261,16 @@ if portfolio:
                 lambda x: "green" if x >= 0 else "red"
             )
             
-            if len(portfolio) <= 3:
+            if len(portfolio) == 1:
+
+                ticker = portfolio[0][0]
+
+                title_name = (
+                    f"{ticker} - "
+                    f"{get_ticker_name(ticker)}"
+                )
+
+            elif len(portfolio) <= 3:
                 title_name = symbol
             else:
                 title_name = (
