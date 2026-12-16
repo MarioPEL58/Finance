@@ -1,7 +1,7 @@
 import streamlit as st
 import pandas as pd
 import yfinance as yf
-import plotly.express as px
+# import plotly.express as px
 
 from services.parser import parse_portfolio
 from services.yahoo import get_ticker_name
@@ -16,6 +16,9 @@ from services.seasonality import (
 from components.monthly_summary import (
     render_monthly_summary
 )
+from components.ytd_chart import (render_ytd_chart)
+from components.highs_chart import render_highs_chart
+from components.kpi import render_kpi
 # --------------------------------------------------
 # Config
 # --------------------------------------------------
@@ -177,83 +180,11 @@ if portfolio:
             # -----------------------------------
             # KPI
             # -----------------------------------
-
-            avg_perf = (
-                results_df["Performance"]
-                .mean()
+            avg_perf = render_kpi(
+                results_df,
+                close
             )
 
-            positive_pct = (
-                (
-                    results_df["Performance"]
-                    > 0
-                ).mean()
-                * 100
-            )
-
-            best_perf = (
-                results_df["Performance"]
-                .max()
-            )
-
-            worst_perf = (
-                results_df["Performance"]
-                .min()
-            )
-
-            median_perf = (
-                results_df["Performance"]
-                .median()
-            )
-
-            start = close.iloc[0]
-            end = close.iloc[-1]
-
-            years_total = (
-                close.index[-1] - close.index[0]
-            ).days / 365.25
-
-            cagr = (
-                (end / start) ** (1 / years_total) - 1
-            ) * 100
-
-            c1, c2, c3, c4, c5, c6 = st.columns(6)
-
-            with c1:
-                st.metric(
-                    "Media",
-                    f"{avg_perf:.2f}%"
-                )
-
-            with c2:
-                st.metric(
-                    "Mediana",
-                    f"{median_perf:.2f}%"
-                )
-
-            with c3:
-                st.metric(
-                    "CAGR",
-                    f"{cagr:.2f}%"
-                )
-
-            with c4:
-                st.metric(
-                    "% Anni Positivi",
-                    f"{positive_pct:.1f}%"
-                )
-
-            with c5:
-                st.metric(
-                    "Miglior Anno",
-                    f"{best_perf:.2f}%"
-                )
-
-            with c6:
-                st.metric(
-                    "Peggior Anno",
-                    f"{worst_perf:.2f}%"
-                )
             # -----------------------------------
             # Grafico
             # -----------------------------------
@@ -277,42 +208,12 @@ if portfolio:
                 title_name = (
                     f"Portafoglio ({len(portfolio)} strumenti)"
                 )
-                
-            fig = px.bar(
+
+            render_ytd_chart(
                 results_df,
-                x="Anno",
-                y="Performance",
-                color="Colore",
-                color_discrete_map={
-                    "green": "#2ca02c",
-                    "red": "#d62728",
-                },
-                title=f"{title_name} - Performance YTD fino a {selected_month_label}",
-            )
-
-            fig.add_hline(
-                y=0,
-                line_color="black",
-                line_width=1,
-            )
-
-            fig.add_hline(
-                y=avg_perf,
-                line_dash="dash",
-                line_color="#00BFFF",
-                line_width=2,
-                annotation_text=f"Media {avg_perf:.1f}%",
-                annotation_position="top right",
-            )
-
-            fig.update_layout(
-                showlegend=False,
-                height=600,
-            )
-
-            st.plotly_chart(
-                fig,
-                use_container_width=True,
+                title_name,
+                selected_month_label,
+                avg_perf,
             )
             # -----------------------------------
             # Tabella
@@ -331,42 +232,11 @@ if portfolio:
                 table_df,
                 width="stretch",
             )
+            # -----------------------------------
+            # grafico nuovi massimi
+            # -----------------------------------
+            render_highs_chart(highs_df)
 
-            st.markdown("### Nuovi Massimi")
-            # st.dataframe(
-            #     highs_df,
-            #     width="stretch",
-            #     hide_index=True,
-            # )
-            fig_highs = px.bar(
-                highs_df,
-                x="Mese",
-                y="NuoviMassimi",
-                title="Mesi con nuovi massimi annuali",
-                text="NuoviMassimi",
-            )
-            fig_highs.update_traces(
-                textposition="outside",
-                textfont_size=14,
-                cliponaxis=False,
-            )
-
-            fig_highs.update_traces(
-                marker_color="#2ca02c"
-            )
-
-            fig_highs.update_layout(
-                height=350,
-                showlegend=False,
-                yaxis_range=[
-                    0,
-                    highs_df["NuoviMassimi"].max() +2
-                ]
-            )
-            st.plotly_chart(
-                fig_highs,
-                width="stretch",
-            )
 
             table_view = st.radio(
                 "Vista heatmap",
