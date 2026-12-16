@@ -11,6 +11,7 @@ from services.seasonality import (
     color_monthly_table,
     build_monthly_summary,
     build_cumulative_dataframe,
+    build_new_highs_by_month,
 )
 from components.monthly_summary import (
     render_monthly_summary
@@ -164,7 +165,7 @@ if portfolio:
         monthly_df = build_monthly_dataframe(close)
         summary = build_monthly_summary(monthly_df)
         cumulative_df = build_cumulative_dataframe(close)
-
+        highs_df = build_new_highs_by_month(close)
         if results_df.empty:
 
             st.warning(
@@ -328,6 +329,42 @@ if portfolio:
 
             st.dataframe(
                 table_df,
+                width="stretch",
+            )
+
+            st.markdown("### Nuovi Massimi")
+            # st.dataframe(
+            #     highs_df,
+            #     width="stretch",
+            #     hide_index=True,
+            # )
+            fig_highs = px.bar(
+                highs_df,
+                x="Mese",
+                y="NuoviMassimi",
+                title="Mesi con nuovi massimi annuali",
+                text="NuoviMassimi",
+            )
+            fig_highs.update_traces(
+                textposition="outside",
+                textfont_size=14,
+                cliponaxis=False,
+            )
+
+            fig_highs.update_traces(
+                marker_color="#2ca02c"
+            )
+
+            fig_highs.update_layout(
+                height=350,
+                showlegend=False,
+                yaxis_range=[
+                    0,
+                    highs_df["NuoviMassimi"].max() +2
+                ]
+            )
+            st.plotly_chart(
+                fig_highs,
                 width="stretch",
             )
 

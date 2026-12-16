@@ -319,3 +319,72 @@ def build_monthly_summary(
         )
 
     return summary
+import pandas as pd
+
+
+def build_new_highs_by_month(
+    close: pd.Series,
+) -> pd.DataFrame:
+
+    counts = {
+        month: 0
+        for month in range(1, 13)
+    }
+
+    years = sorted(
+        close.index.year.unique()
+    )
+
+    first_year = close.index[0].year
+    first_month = close.index[0].month
+
+    for year in years:
+
+        if (
+            year == first_year
+            and first_month > 1
+        ):
+            continue
+
+        year_data = close[
+            close.index.year == year
+        ]
+
+        if len(year_data) < 2:
+            continue
+
+        max_date = (
+            year_data.idxmax()
+        )
+
+        counts[
+            max_date.month
+        ] += 1
+
+    month_names = {
+        1: "Gen",
+        2: "Feb",
+        3: "Mar",
+        4: "Apr",
+        5: "Mag",
+        6: "Giu",
+        7: "Lug",
+        8: "Ago",
+        9: "Set",
+        10: "Ott",
+        11: "Nov",
+        12: "Dic",
+    }
+
+    return pd.DataFrame(
+        {
+            "Mese": [
+                month_names[m]
+                for m in range(1, 13)
+            ],
+            "NuoviMassimi": [
+                counts[m]
+                for m in range(1, 13)
+            ],
+        }
+    )
