@@ -13,12 +13,20 @@ from services.seasonality import (
     build_cumulative_dataframe,
     build_new_highs_by_month,
 )
-from components.monthly_summary import (
-    render_monthly_summary
+
+from services.bootstrap import (
+    simulate_block_bootstrap
 )
 from components.ytd_chart import (render_ytd_chart)
 from components.highs_chart import render_highs_chart
 from components.kpi import render_kpi
+from components.render_table import (
+    render_historical_table,
+    render_monthly_heatmap,
+)
+from components.bootstrap_chart import (
+    render_bootstrap_chart
+)
 # --------------------------------------------------
 # Config
 # --------------------------------------------------
@@ -216,80 +224,75 @@ if portfolio:
                 avg_perf,
             )
             # -----------------------------------
-            # Tabella
+            # Tabella storico anni
             # -----------------------------------
+            render_historical_table(results_df)
 
-            st.markdown("### Storico")
-
-            table_df = (
-                results_df[["Anno", "Performance"]]
-                .sort_values("Anno")
-                .set_index("Anno")
-                .T
-            )
-
-            st.dataframe(
-                table_df,
-                width="stretch",
-            )
             # -----------------------------------
             # grafico nuovi massimi
             # -----------------------------------
             render_highs_chart(highs_df)
 
+            render_monthly_heatmap(
+                monthly_df,
+                cumulative_df,
+                summary,
+            )
+            # -----------------------------------
+            # Block Bootstrap Monte Carlo
+            # -----------------------------------
+            daily_returns = close.pct_change().dropna()
 
-            table_view = st.radio(
-                "Vista heatmap",
-                [
-                    "Mensile",
-                    "Cumulata",
-                ],
-                horizontal=True,
+            st.markdown("### Block Bootstrap Monte Carlo")
+
+            n_simulations = st.number_input(
+                "Numero simulazioni",
+                min_value=100,
+                max_value=20000,
+                value=5000,
+                step=500,
             )
 
-            if table_view == "Mensile":
-
-                selected_df = monthly_df
-
-            else:
-
-                selected_df = cumulative_df
-
-            format_dict = {
-                col: "{:.2f}%"
-                for col in selected_df.columns
-                if col != "Anno"
-            }
-
-            format_dict["Anno"] = "{:.0f}"
-
-            data_columns = [
-                col
-                for col in selected_df.columns
-                if col != "Anno"
-            ]
-
-            styled_df = (
-                selected_df.style
-                .format(format_dict)
-                .map(
-                    color_monthly_table,
-                    subset=data_columns,
-                )
+            block_size = st.number_input(
+                "Dimensione blocchi (sedute)",
+                min_value=1,
+                max_value=252,
+                value=20,
+                step=1,
             )
 
-            st.dataframe(
-                styled_df,
-                width="stretch",
-                hide_index=True,
-                column_config={
-                    "Anno": st.column_config.TextColumn(
-                        "Anno",
-                        width="small",
-                    )
-                }
+            n_days = st.number_input(
+                "Orizzonte simulazione (sedute)",
+                min_value=20,
+                max_value=2520,
+                value=252,
+                step=20,
             )
-            if table_view == "Mensile":
-                render_monthly_summary(
-                    summary
-                )
+
+            if st.button(
+                "Avvia simulazione",
+                type="primary",
+            ):
+
+                try:
+
+                    with st.spinner(
+                        "Simulazione Monte Carlo in corso..."
+                    ):
+
+                        paths_df, final_returns = (
+                            simulate_block_bootstrap(
+                                close=close,
+                                n_simulations=int(n_simulations),
+                                block_size=int(block_size),
+                                n_days=int(n_days),
+                            )
+                        )
+
+                    st.success("Simulazione completata")
+
+                    render_bootstrap_chart(final_returns)
+
+                except ValueError as e:
+
+                    st.error(str(e))
