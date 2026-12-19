@@ -28,38 +28,73 @@ def render_bootstrap_chart(
             "Nessun risultato valido della simulazione"
         )
         return
-    # -----------------------------------
-    # Rendimento annualizzato
-    # -----------------------------------
 
-    annualized_returns = None
+    if n_days <= 0:
+        st.error(
+            "Orizzonte simulato non valido"
+        )
+        return
+
+    # -----------------------------------
+    # Scelta tipo rendimento
+    # -----------------------------------
 
     if n_days > 252:
 
         annualized_returns = (
             (1 + returns / 100) ** (252 / n_days) - 1
         ) * 100
+
+        return_view = st.radio(
+            "Tipo rendimento",
+            ["Annualizzato", "Cumulato"],
+            horizontal=True,
+            key="bootstrap_return_view",
+        )
+
+        if return_view == "Annualizzato":
+            plot_returns = annualized_returns
+        else:
+            plot_returns = returns
+
+    else:
+
+        return_view = "Cumulato"
+        plot_returns = returns
+
     # -----------------------------------
     # Statistiche
     # -----------------------------------
 
-    avg = returns.mean()
-    median = returns.median()
+    avg = plot_returns.mean()
+    median = plot_returns.median()
 
-    p5 = returns.quantile(0.05)
-    p95 = returns.quantile(0.95)
+    p5 = plot_returns.quantile(0.05)
+    p95 = plot_returns.quantile(0.95)
 
     negative_pct = (
-        (returns < 0).mean() * 100
+        (plot_returns < 0).mean() * 100
     )
 
     # -----------------------------------
-    # KPI
+    # Titolo e informazioni
     # -----------------------------------
 
     st.markdown(
         "#### Distribuzione dei rendimenti simulati"
     )
+
+    years_simulated = n_days / 252
+
+    st.caption(
+        f"Orizzonte: {n_days} sedute "
+        f"(circa {years_simulated:.2f} anni) | "
+        f"Rendimento {return_view.lower()}"
+    )
+
+    # -----------------------------------
+    # KPI
+    # -----------------------------------
 
     c1, c2, c3, c4, c5 = st.columns(5)
 
@@ -87,41 +122,14 @@ def render_bootstrap_chart(
         "Simulazioni negative",
         f"{negative_pct:.1f}%"
     )
-    
-    if annualized_returns is not None:
 
-        st.markdown(
-            "#### Rendimenti annualizzati"
-        )
-
-        a1, a2, a3, a4 = st.columns(4)
-
-        a1.metric(
-            "Media annualizzata",
-            f"{annualized_returns.mean():.2f}%"
-        )
-
-        a2.metric(
-            "Mediana annualizzata",
-            f"{annualized_returns.median():.2f}%"
-        )
-
-        a3.metric(
-            "Percentile 5% annualizzato",
-            f"{annualized_returns.quantile(0.05):.2f}%"
-        )
-
-        a4.metric(
-            "Percentile 95% annualizzato",
-            f"{annualized_returns.quantile(0.95):.2f}%"
-        )
     # -----------------------------------
     # Istogramma
     # -----------------------------------
 
     plot_df = pd.DataFrame(
         {
-            "Performance": returns.to_numpy()
+            "Performance": plot_returns.to_numpy()
         }
     )
 
@@ -129,7 +137,10 @@ def render_bootstrap_chart(
         plot_df,
         x="Performance",
         nbins=60,
-        title="Distribuzione rendimenti Block Bootstrap",
+        title=(
+            f"Distribuzione rendimenti "
+            f"{return_view.lower()}"
+        ),
     )
 
     fig.update_traces(
@@ -141,12 +152,14 @@ def render_bootstrap_chart(
     # Linee statistiche
     # -----------------------------------
 
+    # Zero
     fig.add_vline(
         x=0,
         line_color="gray",
         line_width=1,
     )
 
+    # Media
     fig.add_vline(
         x=avg,
         line_color="#00BFFF",
@@ -154,6 +167,7 @@ def render_bootstrap_chart(
         line_dash="dash",
     )
 
+    # Mediana
     fig.add_vline(
         x=median,
         line_color="#FFD700",
@@ -161,6 +175,7 @@ def render_bootstrap_chart(
         line_dash="dash",
     )
 
+    # Percentile 5%
     fig.add_vline(
         x=p5,
         line_color="#FF5252",
@@ -168,6 +183,7 @@ def render_bootstrap_chart(
         line_dash="dot",
     )
 
+    # Percentile 95%
     fig.add_vline(
         x=p95,
         line_color="#00C853",
@@ -182,7 +198,9 @@ def render_bootstrap_chart(
     fig.update_layout(
         height=500,
         showlegend=False,
-        xaxis_title="Rendimento simulato (%)",
+        xaxis_title=(
+            f"Rendimento {return_view.lower()} (%)"
+        ),
         yaxis_title="Numero simulazioni",
         bargap=0.05,
     )

@@ -5,6 +5,9 @@ import yfinance as yf
 
 from services.parser import parse_portfolio
 from services.yahoo import get_ticker_name
+from services.market_data import (
+    detect_price_frequency
+)
 from services.seasonality import (
     build_ytd_dataframe,
     build_monthly_dataframe,
@@ -125,6 +128,7 @@ if portfolio:
     with st.spinner("Download dati Yahoo Finance..."):
 
         weighted_series = []
+        weekly_tickers = []
         
         for ticker, weight in portfolio:
         
@@ -145,7 +149,22 @@ if portfolio:
                 )
         
                 st.stop()
-        
+            # -----------------------------------
+            # Controllo frequenza quotazioni
+            # -----------------------------------
+
+            frequency_info = detect_price_frequency(
+                close
+            )
+
+            if frequency_info["frequency"] == "Settimanale":
+
+                weekly_tickers.append(
+                    (
+                        ticker,
+                        frequency_info["median_gap"],
+                    )
+                )
             close = close / close.iloc[0]
         
             weighted_series.append(
@@ -156,13 +175,19 @@ if portfolio:
             weighted_series,
             axis=1
         )
-        
+
+        # Conserva l'ultimo prezzo noto
+        # per un massimo di 5 osservazioni
+        portfolio_df = portfolio_df.ffill(
+            limit=5
+        )
+
         portfolio_df = portfolio_df.dropna()
         
         close = portfolio_df.sum(
             axis=1
         )
-        
+
         st.caption(
             f"Storico comune disponibile dal "
             f"{close.index[0]:%d/%m/%Y} → "
@@ -250,6 +275,27 @@ if portfolio:
             daily_returns = close.pct_change().dropna()
 
             st.markdown("### Block Bootstrap Monte Carlo")
+
+            # -----------------------------------
+            # Warning cumulativo
+            # -----------------------------------
+
+            if weekly_tickers:
+
+                ticker_list = ", ".join(
+                    f"{ticker} ({gap:.0f} giorni)"
+                    for ticker, gap in weekly_tickers
+                )
+
+                st.warning(
+                    "⚠️ Strumenti con quotazioni "
+                    "prevalentemente settimanali: "
+                    f"{ticker_list}. "
+                    "Questi strumenti potrebbero alterare "
+                    "le statistiche del Bootstrap giornaliero. "
+                    "Valuta di escluderli oppure utilizzare "
+                    "una simulazione settimanale."
+                )
             render_help_montecarlo()
 
             n_simulations = st.number_input(
@@ -287,6 +333,39 @@ if portfolio:
                 f"Simulazioni: {n_simulations:,}"
             )
 
+            # -----------------------------------
+            # Block Bootstrap Monte Carlo
+            # -----------------------------------
+
+            # Identifica i dati e i parametri della simulazione
+            bootstrap_signature = (
+                symbol,
+                close.index[0],
+                close.index[-1],
+                len(close),
+                float(close.iloc[-1]),
+                int(n_simulations),
+                int(block_size),
+                int(n_days),
+            )
+
+            # Recupera la simulazione precedente
+            bootstrap_result = st.session_state.get(
+                "bootstrap_result"
+            )
+
+            # Se cambiano ticker, dati o parametri,
+            # non mostrare risultati della vecchia simulazione
+            if (
+                bootstrap_result is not None
+                and bootstrap_result["signature"] != bootstrap_signature
+            ):
+                st.session_state["bootstrap_result"] = None
+
+            # -----------------------------------
+            # Avvio simulazione
+            # -----------------------------------
+
             if st.button(
                 "Avvia simulazione",
                 type="primary",
@@ -298,19 +377,38 @@ if portfolio:
                         "Simulazione Monte Carlo in corso..."
                     ):
 
-                        paths_df, final_returns = (
-                            simulate_block_bootstrap(
-                                close=close,
-                                n_simulations=int(n_simulations),
-                                block_size=int(block_size),
-                                n_days=int(n_days),
-                            )
+                        paths_df, final_returns = simulate_block_bootstrap(
+                            close=close,
+                            n_simulations=int(n_simulations),
+                            block_size=int(block_size),
+                            n_days=int(n_days),
                         )
 
-                    st.success("Simulazione completata")
+                    # Salva i risultati
+                    st.session_state["bootstrap_result"] = {
+                        "signature": bootstrap_signature,
+                        "paths_df": paths_df,
+                        "final_returns": final_returns,
+                        "n_days": int(n_days),
+                    }
 
-                    render_bootstrap_chart(final_returns, n_days=int(n_days) )
+                    st.success("Simulazione completata")
 
                 except ValueError as e:
 
                     st.error(str(e))
+
+            # -----------------------------------
+            # Visualizzazione persistente
+            # -----------------------------------
+
+            bootstrap_result = st.session_state.get(
+                "bootstrap_result"
+            )
+
+            if bootstrap_result is not None:
+
+                render_bootstrap_chart(
+                    bootstrap_result["final_returns"],
+                    n_days=bootstrap_result["n_days"],
+                )
