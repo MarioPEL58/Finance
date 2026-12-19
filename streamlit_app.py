@@ -59,6 +59,10 @@ symbol = st.text_input(
     """
 ).strip().upper()
 
+if not symbol:
+    st.info("Inserisci un ticker o una formula di portafoglio.")
+    st.stop()
+
 st.caption(
     "Esempio: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
 )
@@ -67,7 +71,11 @@ try:
 except ValueError as e:
     st.error(str(e))
     st.stop()
-
+    
+# Controllo portafoglio vuoto
+if not portfolio:
+    st.warning("Nessun ticker valido da elaborare.")
+    st.stop()
 # --------------------------------------------------
 # Barra mesi
 # --------------------------------------------------
