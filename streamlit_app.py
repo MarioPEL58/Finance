@@ -27,6 +27,12 @@ from components.render_table import (
 from components.bootstrap_chart import (
     render_bootstrap_chart
 )
+from components.help_montecarlo import (
+    render_help_montecarlo,
+    HELP_SIMULATIONS,
+    HELP_BLOCK_SIZE,
+    HELP_HORIZON,
+)
 # --------------------------------------------------
 # Config
 # --------------------------------------------------
@@ -244,6 +250,7 @@ if portfolio:
             daily_returns = close.pct_change().dropna()
 
             st.markdown("### Block Bootstrap Monte Carlo")
+            render_help_montecarlo()
 
             n_simulations = st.number_input(
                 "Numero simulazioni",
@@ -251,6 +258,7 @@ if portfolio:
                 max_value=20000,
                 value=5000,
                 step=500,
+                help=HELP_SIMULATIONS,
             )
 
             block_size = st.number_input(
@@ -259,6 +267,7 @@ if portfolio:
                 max_value=252,
                 value=20,
                 step=1,
+                help=HELP_BLOCK_SIZE,
             )
 
             n_days = st.number_input(
@@ -267,6 +276,15 @@ if portfolio:
                 max_value=2520,
                 value=252,
                 step=20,
+                help=HELP_HORIZON,
+            )
+            years_simulated = n_days / 252
+
+            st.caption(
+                f"Orizzonte simulato: {n_days} sedute "
+                f"(circa {years_simulated:.2f} anni) | "
+                f"Blocchi: {block_size} sedute | "
+                f"Simulazioni: {n_simulations:,}"
             )
 
             if st.button(
@@ -291,7 +309,7 @@ if portfolio:
 
                     st.success("Simulazione completata")
 
-                    render_bootstrap_chart(final_returns)
+                    render_bootstrap_chart(final_returns, n_days=int(n_days) )
 
                 except ValueError as e:
 

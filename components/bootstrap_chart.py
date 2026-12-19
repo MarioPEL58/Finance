@@ -6,6 +6,7 @@ import streamlit as st
 
 def render_bootstrap_chart(
     final_returns: pd.Series,
+    n_days: int,
 ):
 
     # -----------------------------------
@@ -27,7 +28,17 @@ def render_bootstrap_chart(
             "Nessun risultato valido della simulazione"
         )
         return
+    # -----------------------------------
+    # Rendimento annualizzato
+    # -----------------------------------
 
+    annualized_returns = None
+
+    if n_days > 252:
+
+        annualized_returns = (
+            (1 + returns / 100) ** (252 / n_days) - 1
+        ) * 100
     # -----------------------------------
     # Statistiche
     # -----------------------------------
@@ -76,7 +87,34 @@ def render_bootstrap_chart(
         "Simulazioni negative",
         f"{negative_pct:.1f}%"
     )
+    
+    if annualized_returns is not None:
 
+        st.markdown(
+            "#### Rendimenti annualizzati"
+        )
+
+        a1, a2, a3, a4 = st.columns(4)
+
+        a1.metric(
+            "Media annualizzata",
+            f"{annualized_returns.mean():.2f}%"
+        )
+
+        a2.metric(
+            "Mediana annualizzata",
+            f"{annualized_returns.median():.2f}%"
+        )
+
+        a3.metric(
+            "Percentile 5% annualizzato",
+            f"{annualized_returns.quantile(0.05):.2f}%"
+        )
+
+        a4.metric(
+            "Percentile 95% annualizzato",
+            f"{annualized_returns.quantile(0.95):.2f}%"
+        )
     # -----------------------------------
     # Istogramma
     # -----------------------------------
