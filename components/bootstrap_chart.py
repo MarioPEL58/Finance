@@ -229,7 +229,15 @@ def render_bootstrap_paths(
     if paths_df is None or paths_df.empty:
         st.warning("Nessuna traiettoria disponibile")
         return
+    # -----------------------------------
+    # Opzioni visualizzazione
+    # -----------------------------------
 
+    show_paths = st.toggle(
+        "Mostra 100 traiettorie simulate",
+        value=False,
+        key="bootstrap_show_paths",
+    )
     # -----------------------------------
     # Calcolo percentili
     # -----------------------------------
@@ -254,6 +262,46 @@ def render_bootstrap_paths(
     # -----------------------------------
 
     fig = go.Figure()
+
+    # -----------------------------------
+    # Traiettorie individuali
+    # -----------------------------------
+
+    if show_paths:
+
+        n_paths = min(
+            100,
+            paths_df.shape[1],
+        )
+
+        # Selezione riproducibile
+        rng = np.random.default_rng(42)
+
+        selected_indices = rng.choice(
+            paths_df.shape[1],
+            size=n_paths,
+            replace=False,
+        )
+
+        selected_paths = paths_df.iloc[
+            :, selected_indices
+        ]
+
+        for col in selected_paths.columns:
+
+            fig.add_trace(
+                go.Scattergl(
+                    x=paths_df.index,
+                    y=(selected_paths[col] - 1) * 100,
+                    mode="lines",
+                    line=dict(
+                        color="rgba(180,180,180,0.30)",
+                        width=1,
+                    ),
+                    showlegend=False,
+                    hoverinfo="skip",
+                )
+            )
 
     x = paths_df.index
 
