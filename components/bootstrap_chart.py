@@ -1,6 +1,7 @@
 import numpy as np
 import pandas as pd
 import plotly.express as px
+import plotly.graph_objects as go
 import streamlit as st
 
 
@@ -219,4 +220,123 @@ def render_bootstrap_chart(
         "🟡 Mediana | "
         "🔴 Percentile 5% | "
         "🟢 Percentile 95%"
+    )
+
+def render_bootstrap_paths(
+    paths_df: pd.DataFrame,
+):
+
+    if paths_df is None or paths_df.empty:
+        st.warning("Nessuna traiettoria disponibile")
+        return
+
+    # -----------------------------------
+    # Calcolo percentili
+    # -----------------------------------
+
+    p5 = paths_df.quantile(0.05, axis=1)
+    p25 = paths_df.quantile(0.25, axis=1)
+    median = paths_df.median(axis=1)
+    p75 = paths_df.quantile(0.75, axis=1)
+    p95 = paths_df.quantile(0.95, axis=1)
+
+    # Conversione in rendimento cumulato %
+    # Le traiettorie partono da 1
+
+    p5 = (p5 - 1) * 100
+    p25 = (p25 - 1) * 100
+    median = (median - 1) * 100
+    p75 = (p75 - 1) * 100
+    p95 = (p95 - 1) * 100
+
+    # -----------------------------------
+    # Grafico
+    # -----------------------------------
+
+    fig = go.Figure()
+
+    x = paths_df.index
+
+    # Banda 5%-95%
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=p95,
+            mode="lines",
+            line=dict(width=0),
+            showlegend=False,
+            hoverinfo="skip",
+        )
+    )
+
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=p5,
+            mode="lines",
+            fill="tonexty",
+            fillcolor="rgba(68,114,196,0.15)",
+            line=dict(width=0),
+            name="Percentili 5%-95%",
+            hoverinfo="skip",
+        )
+    )
+
+    # Banda 25%-75%
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=p75,
+            mode="lines",
+            line=dict(width=0),
+            showlegend=False,
+            hoverinfo="skip",
+        )
+    )
+
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=p25,
+            mode="lines",
+            fill="tonexty",
+            fillcolor="rgba(68,114,196,0.35)",
+            line=dict(width=0),
+            name="Percentili 25%-75%",
+            hoverinfo="skip",
+        )
+    )
+
+    # Mediana
+    fig.add_trace(
+        go.Scatter(
+            x=x,
+            y=median,
+            mode="lines",
+            name="Mediana",
+            line=dict(
+                color="#FFD700",
+                width=3,
+            ),
+        )
+    )
+
+    # Linea zero
+    fig.add_hline(
+        y=0,
+        line_color="gray",
+        line_width=1,
+    )
+
+    fig.update_layout(
+        title="Evoluzione delle simulazioni Monte Carlo",
+        xaxis_title="Sedute simulate",
+        yaxis_title="Rendimento cumulato (%)",
+        height=550,
+        hovermode="x unified",
+    )
+
+    st.plotly_chart(
+        fig,
+        width="stretch",
     )

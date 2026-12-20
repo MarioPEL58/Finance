@@ -28,7 +28,8 @@ from components.render_table import (
     render_monthly_heatmap,
 )
 from components.bootstrap_chart import (
-    render_bootstrap_chart
+    render_bootstrap_chart,
+    render_bootstrap_paths,
 )
 from components.help_montecarlo import (
     render_help_montecarlo,
@@ -351,7 +352,7 @@ if portfolio:
                 close.index[0],
                 close.index[-1],
                 len(close),
-                float(close.iloc[-1]),
+                # float(close.iloc[-1]),
                 int(n_simulations),
                 int(block_size),
                 int(n_days),
@@ -368,6 +369,20 @@ if portfolio:
                 bootstrap_result is not None
                 and bootstrap_result["signature"] != bootstrap_signature
             ):
+                # st.warning(
+                #     "DEBUG: la firma Bootstrap è cambiata"
+                # )
+
+                # st.write(
+                #     "Firma precedente:",
+                #     bootstrap_result["signature"]
+                # )
+
+                # st.write(
+                #     "Firma attuale:",
+                #     bootstrap_signature
+                # )
+
                 st.session_state["bootstrap_result"] = None
 
             # -----------------------------------
@@ -419,4 +434,7 @@ if portfolio:
                 render_bootstrap_chart(
                     bootstrap_result["final_returns"],
                     n_days=bootstrap_result["n_days"],
+                )
+                render_bootstrap_paths(
+                    bootstrap_result["paths_df"]
                 )
