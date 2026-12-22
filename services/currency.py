@@ -4,11 +4,27 @@ import streamlit as st
 
 
 @st.cache_data(ttl=86400)
-def get_ticker_currency(ticker):
+def get_ticker_currency(ticker: str) -> str:
 
-    info = yf.Ticker(ticker).info
+    ticker = ticker.strip().upper()
 
-    currency = info.get("currency")
+    currency = None
+
+    try:
+        currency = yf.Ticker(ticker).fast_info.get(
+            "currency"
+        )
+    except Exception:
+        pass
+
+    if not currency:
+
+        try:
+            currency = yf.Ticker(ticker).info.get(
+                "currency"
+            )
+        except Exception:
+            pass
 
     if not currency:
         raise ValueError(
@@ -16,8 +32,35 @@ def get_ticker_currency(ticker):
         )
 
     return currency.upper()
+@st.cache_data(ttl=86400)
+def get_ticker_currency(ticker: str) -> str:
 
+    ticker = ticker.strip().upper()
 
+    currency = None
+
+    try:
+        currency = yf.Ticker(ticker).fast_info.get(
+            "currency"
+        )
+    except Exception:
+        pass
+
+    if not currency:
+
+        try:
+            currency = yf.Ticker(ticker).info.get(
+                "currency"
+            )
+        except Exception:
+            pass
+
+    if not currency:
+        raise ValueError(
+            f"Valuta non disponibile per {ticker}"
+        )
+
+    return currency.upper()
 @st.cache_data(ttl=3600)
 def get_exchange_rate(currency):
 
