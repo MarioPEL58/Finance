@@ -37,6 +37,10 @@ from components.help_montecarlo import (
     HELP_BLOCK_SIZE,
     HELP_HORIZON,
 )
+from services.currency import convert_currency
+from components.portfolio_builder import (
+    render_portfolio_builder,
+)
 # --------------------------------------------------
 # Config
 # --------------------------------------------------
@@ -48,13 +52,46 @@ st.set_page_config(
 
 st.title("📈 Seasonality YTD")
 
+# -----------------------------------
+# Valuta del portafoglio
+# -----------------------------------
+
+base_currency = st.selectbox(
+    "Valuta del portafoglio",
+    ["EUR", "USD"],
+    index=0,
+    key="base_currency",
+    help="Valuta utilizzata per calcolare i rendimenti.",
+)
+st.caption(
+    f"Rendimenti calcolati in {base_currency}"
+)
 # --------------------------------------------------
-# Input ticker
+# Input ticker / Portfolio Builder
 # --------------------------------------------------
+
+if "symbol_input" not in st.session_state:
+    st.session_state["symbol_input"] = "MSFT"
+
+with st.expander(
+    "🦋 Portfolio Builder",
+    expanded=False,
+):
+
+    builder_formula = render_portfolio_builder()
+
+    if builder_formula is not None:
+
+        st.session_state["symbol_input"] = (
+            builder_formula
+        )
+
+        st.rerun()
+
 
 symbol = st.text_input(
     "Ticker / Formula",
-    value="MSFT",
+    key="symbol_input",
     help="""
     Inserisci un ticker singolo o una formula di portafoglio.
     """
@@ -158,6 +195,21 @@ if portfolio:
                 )
         
                 st.stop()
+            # -----------------------------------
+            # Conversione automatica in EUR
+            # -----------------------------------
+
+            try:
+                close = convert_currency(
+                    close,
+                    ticker,
+                    base_currency,
+                )
+
+            except ValueError as e:
+                st.error(str(e))
+                st.stop()
+
             # -----------------------------------
             # Controllo frequenza quotazioni
             # -----------------------------------
@@ -349,6 +401,7 @@ if portfolio:
             # Identifica i dati e i parametri della simulazione
             bootstrap_signature = (
                 symbol,
+                base_currency,
                 close.index[0],
                 close.index[-1],
                 len(close),
