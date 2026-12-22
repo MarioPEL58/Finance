@@ -70,6 +70,39 @@ PORTFOLIO_PRESETS = {
             "asset": "Materie prime",
         },
     ],
+        "Momentum World UCITS": [
+        {
+            "ticker": "IWMO.MI",
+            "weight": 100.0,
+            "asset": "Azionario World Momentum",
+        },
+    ],
+
+    "Momentum 60/40 UCITS": [
+        {
+            "ticker": "IWMO.MI",
+            "weight": 60.0,
+            "asset": "Azionario World Momentum",
+        },
+        {
+            "ticker": "AGGH.MI",
+            "weight": 40.0,
+            "asset": "Obbligazionario globale EUR Hedged",
+        },
+    ],
+
+    "Core-Satellite Momentum UCITS": [
+        {
+            "ticker": "SWDA.MI",
+            "weight": 70.0,
+            "asset": "Azionario globale sviluppato",
+        },
+        {
+            "ticker": "IWMO.MI",
+            "weight": 30.0,
+            "asset": "Azionario World Momentum",
+        },
+    ],
 }
 
 
