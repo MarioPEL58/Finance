@@ -15,7 +15,17 @@ from services.isin import (
 # --------------------------------------------------
 
 def build_portfolio_formula(df):
+    
+    # Un solo strumento
+    if len(df) == 1:
 
+        ticker = str(
+            df.iloc[0]["ticker"]
+        ).strip().upper()
+
+        return ticker
+
+    # Più strumenti
     parts = []
 
     for _, row in df.iterrows():
