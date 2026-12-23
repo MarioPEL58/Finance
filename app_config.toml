@@ -1,0 +1,196 @@
+# ==========================================
+# SEASONALITY YTD - CONFIGURAZIONE
+# ==========================================
+
+# ------------------------------------------
+# AMBIENTI
+# ------------------------------------------
+
+[env.DEV]
+title = "Seasonality YTD"
+icon = "📈"
+
+[env.PROD]
+title = "Seasonality YTD"
+icon = "📈"
+
+
+# ------------------------------------------
+# INTERFACCIA
+# ------------------------------------------
+
+[ui]
+default_currency = "EUR"
+default_month = 12
+
+
+# ------------------------------------------
+# TRADUZIONI ITALIANO
+# ------------------------------------------
+
+[lang.it]
+
+# HEADER
+subtitle = "Analisi della stagionalità e dei rendimenti storici"
+
+# VALUTA
+currency = "Valuta del portafoglio"
+currency_help = "Valuta utilizzata per calcolare i rendimenti."
+returns_currency = "Rendimenti calcolati in {currency}"
+
+# PORTFOLIO BUILDER
+portfolio_builder = "Portfolio Builder"
+
+# INPUT
+ticker = "Ticker / Formula"
+ticker_help = "Inserisci un ticker singolo o una formula di portafoglio."
+ticker_empty = "Inserisci un ticker o una formula di portafoglio."
+ticker_example = "Esempio: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
+portfolio_empty = "Nessun ticker valido da elaborare."
+
+# MESI
+month = "Mese"
+selected_month = "Mese selezionato: {month}"
+jan = "Gen"
+feb = "Feb"
+mar = "Mar"
+apr = "Apr"
+may = "Mag"
+jun = "Giu"
+jul = "Lug"
+aug = "Ago"
+sep = "Set"
+oct = "Ott"
+nov = "Nov"
+dec = "Dic"
+
+days_label = "giorni"
+
+# DOWNLOAD
+downloading = "Download dati Yahoo Finance..."
+ticker_not_found = "Ticker non trovato: {ticker}"
+no_data = "Nessun dato disponibile"
+common_history = "Storico comune disponibile dal {start} → {end}"
+portfolio_name = "Portafoglio ({count} strumenti)"
+
+# BOOTSTRAP
+bootstrap_title = "Block Bootstrap Monte Carlo"
+weekly_warning = "⚠️ Strumenti con quotazioni prevalentemente settimanali: {tickers}. Questi strumenti potrebbero alterare le statistiche del Bootstrap giornaliero. Valuta di escluderli oppure utilizzare una simulazione settimanale."
+
+simulations = "Numero simulazioni"
+block_size = "Dimensione blocchi (sedute)"
+horizon = "Orizzonte simulazione (sedute)"
+
+simulation_summary = "Orizzonte simulato: {days} sedute (circa {years:.2f} anni) | Blocchi: {blocks} sedute | Simulazioni: {simulations:,}"
+
+run_simulation = "Avvia simulazione"
+simulation_running = "Simulazione Monte Carlo in corso..."
+simulation_completed = "Simulazione completata"
+# PORTFOLIO BUILDER
+builder_title = "Portfolio Builder"
+builder_preset = "Portafoglio predefinito"
+builder_ticker = "Ticker Yahoo"
+builder_weight = "Peso (%)"
+builder_asset = "Asset"
+
+builder_search_title = "Ricerca ISIN"
+builder_search_select = "ISIN da cercare"
+builder_search_button = "Cerca ISIN"
+builder_resolved_ticker = "Ticker Yahoo individuato"
+builder_apply_ticker = "Applica ticker"
+
+builder_empty = "Inserisci almeno uno strumento."
+builder_invalid = "Compila ticker e peso per ogni strumento."
+builder_positive_weight = "Ogni strumento deve avere un peso positivo."
+builder_duplicate = "Sono presenti ticker duplicati."
+builder_total_weight = "Peso totale"
+builder_weight_error = "La somma dei pesi deve essere 100%."
+builder_resolve_isin = "Risolvi gli ISIN prima di applicare il portafoglio."
+
+builder_apply = "Applica portafoglio"
+
+# ------------------------------------------
+# ENGLISH TRANSLATIONS
+# ------------------------------------------
+
+[lang.en]
+
+# HEADER
+subtitle = "Seasonality and historical returns analysis"
+
+# CURRENCY
+currency = "Portfolio currency"
+currency_help = "Currency used to calculate returns."
+returns_currency = "Returns calculated in {currency}"
+
+# PORTFOLIO BUILDER
+portfolio_builder = "Portfolio Builder"
+
+# INPUT
+ticker = "Ticker / Formula"
+ticker_help = "Enter a single ticker or a portfolio formula."
+ticker_empty = "Enter a ticker or a portfolio formula."
+ticker_example = "Example: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
+portfolio_empty = "No valid tickers to process."
+
+# MONTHS
+month = "Month"
+selected_month = "Selected month: {month}"
+jan = "Jan"
+feb = "Feb"
+mar = "Mar"
+apr = "Apr"
+may = "May"
+jun = "Jun"
+jul = "Jul"
+aug = "Aug"
+sep = "Sep"
+oct = "Oct"
+nov = "Nov"
+dec = "Dec"
+
+days_label = "days"
+
+# DOWNLOAD
+downloading = "Downloading Yahoo Finance data..."
+ticker_not_found = "Ticker not found: {ticker}"
+no_data = "No data available"
+common_history = "Common history available from {start} → {end}"
+portfolio_name = "Portfolio ({count} instruments)"
+
+# BOOTSTRAP
+bootstrap_title = "Block Bootstrap Monte Carlo"
+weekly_warning = "⚠️ Instruments with predominantly weekly prices: {tickers}. These instruments may affect daily Bootstrap statistics. Consider excluding them or using a weekly simulation."
+
+simulations = "Number of simulations"
+block_size = "Block size (trading days)"
+horizon = "Simulation horizon (trading days)"
+
+simulation_summary = "Simulated horizon: {days} trading days (approximately {years:.2f} years) | Block size: {blocks} trading days | Simulations: {simulations:,}"
+
+run_simulation = "Run simulation"
+simulation_running = "Monte Carlo simulation in progress..."
+simulation_completed = "Simulation completed"
+
+# PORTFOLIO BUILDER
+builder_title = "Portfolio Builder"
+builder_preset = "Portfolio preset"
+builder_ticker = "Yahoo ticker"
+builder_weight = "Weight (%)"
+builder_asset = "Asset"
+
+builder_search_title = "ISIN Lookup"
+builder_search_select = "ISIN to search"
+builder_search_button = "Search ISIN"
+builder_resolved_ticker = "Matching Yahoo ticker"
+builder_apply_ticker = "Apply ticker"
+
+builder_empty = "Enter at least one instrument."
+builder_invalid = "Enter a ticker and weight for each instrument."
+builder_positive_weight = "Each instrument must have a positive weight."
+builder_duplicate = "Duplicate tickers detected."
+builder_total_weight = "Total weight"
+builder_weight_error = "Portfolio weights must add up to 100%."
+builder_resolve_isin = "Resolve all ISINs before applying the portfolio."
+
+builder_apply = "Apply portfolio"

@@ -1,5 +1,6 @@
 import pandas as pd
 import streamlit as st
+from utils.i18n import t
 
 from services.portfolio_presets import (
     get_portfolio_presets,
@@ -49,7 +50,7 @@ def build_portfolio_formula(df):
 
 def render_portfolio_builder():
 
-    st.markdown("### 🦋 Portfolio Builder")
+    st.markdown(f"### 🦋 {t('builder_title')}")
 
     # Versione editor
     if "portfolio_editor_version" not in st.session_state:
@@ -61,7 +62,7 @@ def render_portfolio_builder():
     presets = get_portfolio_presets()
 
     selected_preset = st.selectbox(
-        "Portafoglio predefinito",
+        t("builder_preset"),
         presets,
         key="portfolio_builder_preset",
     )
@@ -107,11 +108,11 @@ def render_portfolio_builder():
         ),
         column_config={
             "ticker": st.column_config.TextColumn(
-                "Ticker Yahoo",
+                 t("builder_ticker"),
                 required=True,
             ),
             "weight": st.column_config.NumberColumn(
-                "Peso (%)",
+                t("builder_weight"),
                 min_value=0.0,
                 max_value=100.0,
                 step=1.0,
@@ -119,7 +120,7 @@ def render_portfolio_builder():
                 required=True,
             ),
             "asset": st.column_config.TextColumn(
-                "Asset",
+                 t("builder_asset"),
             ),
         },
     )
@@ -139,17 +140,17 @@ def render_portfolio_builder():
 
     if isin_rows:
 
-        st.markdown("#### Ricerca ISIN")
+        st.markdown(f"#### {t('builder_search_title')}")
 
         selected_row = st.selectbox(
-            "ISIN da cercare",
+            t("builder_search_select"),
             isin_rows,
             format_func=lambda x: x[1],
             key="builder_selected_isin",
         )
 
         if st.button(
-            "Cerca ISIN",
+            t("builder_search_button"),
             key="builder_search_isin",
         ):
 
@@ -184,7 +185,7 @@ def render_portfolio_builder():
             ]
 
             selected_ticker = st.selectbox(
-                "Ticker Yahoo individuato",
+                t("builder_resolved_ticker"),
                 options,
                 format_func=lambda ticker: next(
                     (
@@ -199,7 +200,7 @@ def render_portfolio_builder():
             )
 
             if st.button(
-                "Applica ticker",
+                 t("builder_apply_ticker"),
                 key="builder_apply_isin",
             ):
 
@@ -242,7 +243,7 @@ def render_portfolio_builder():
         for ticker in edited_df["ticker"]
     ):
         st.warning(
-            "Risolvi gli ISIN prima di applicare il portafoglio."
+            t("builder_resolve_isin")
         )
         return None
     # -----------------------------------
@@ -250,7 +251,7 @@ def render_portfolio_builder():
     # -----------------------------------
 
     if edited_df.empty:
-        st.warning("Inserisci almeno uno strumento.")
+        st.warning(t("builder_resolve_isin"))
         return None
 
     edited_df = edited_df.copy()
@@ -273,33 +274,29 @@ def render_portfolio_builder():
         or edited_df["weight"].isna().any()
     ):
         st.warning(
-            "Compila ticker e peso per ogni strumento."
+            t("builder_invalid")
         )
         return None
 
     if (edited_df["weight"] <= 0).any():
         st.warning(
-            "Ogni strumento deve avere un peso positivo."
+            t("builder_invalid")
         )
         return None
 
     if edited_df["ticker"].duplicated().any():
-        st.warning(
-            "Sono presenti ticker duplicati."
-        )
+        st.warning(t("builder_duplicate"))
         return None
 
     total_weight = edited_df["weight"].sum()
 
     st.metric(
-        "Peso totale",
+        t("builder_total_weight"),
         f"{total_weight:.2f}%",
     )
 
     if abs(total_weight - 100.0) > 0.01:
-        st.warning(
-            "La somma dei pesi deve essere 100%."
-        )
+        st.warning(t("builder_weight_error"))
         return None
 
     # -----------------------------------
@@ -320,7 +317,7 @@ def render_portfolio_builder():
     # -----------------------------------
 
     if st.button(
-        "Applica portafoglio",
+        t("builder_apply"),
         type="primary",
         key="apply_portfolio_builder",
     ):

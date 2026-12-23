@@ -1,4 +1,5 @@
 import streamlit as st
+import os
 import pandas as pd
 import yfinance as yf
 # import plotly.express as px
@@ -42,30 +43,56 @@ from services.currency import convert_currency
 from components.portfolio_builder import (
     render_portfolio_builder,
 )
-# --------------------------------------------------
-# Config
-# --------------------------------------------------
+from config.config import load_config
+
+from utils.i18n import (
+    init_language,
+    t,
+)
+# -----------------------------------
+# Configurazione
+# -----------------------------------
+
+CONFIG = load_config()
+
+ENV = os.getenv("ENV", "DEV")
+
+env_cfg = CONFIG["env"][ENV]
 
 st.set_page_config(
-    page_title="Seasonality YTD",
+    page_title=env_cfg["title"],
+    page_icon=env_cfg["icon"],
     layout="wide",
 )
+col_title, col_lang = st.columns(
+    [5, 1],
+    vertical_alignment="center",
+)
 
-st.title("📈 Seasonality YTD")
+with col_lang:
+    LANG = init_language(CONFIG)
+
+with col_title:
+    st.title("📈 Seasonality YTD")
+    st.caption(t("subtitle"))
 
 # -----------------------------------
 # Valuta del portafoglio
 # -----------------------------------
 
 base_currency = st.selectbox(
-    "Valuta del portafoglio",
+    t("currency"),
     ["EUR", "USD"],
     index=0,
     key="base_currency",
-    help="Valuta utilizzata per calcolare i rendimenti.",
+    help=t("currency_help"),
 )
+
 st.caption(
-    f"Rendimenti calcolati in {base_currency}"
+    t(
+        "returns_currency",
+        currency=base_currency,
+    )
 )
 # --------------------------------------------------
 # Input ticker / Portfolio Builder
@@ -75,7 +102,7 @@ if "symbol_input" not in st.session_state:
     st.session_state["symbol_input"] = "MSFT"
 
 with st.expander(
-    "🦋 Portfolio Builder",
+    f"🦋 {t('portfolio_builder')}",
     expanded=False,
 ):
 
@@ -89,22 +116,18 @@ with st.expander(
 
         st.rerun()
 
-
 symbol = st.text_input(
-    "Ticker / Formula",
+    t("ticker"),
     key="symbol_input",
-    help="""
-    Inserisci un ticker singolo o una formula di portafoglio.
-    """
+    help=t("ticker_help"),
 ).strip().upper()
 
 if not symbol:
-    st.info("Inserisci un ticker o una formula di portafoglio.")
+    st.info(t("ticker_empty"))
     st.stop()
 
-st.caption(
-    "Esempio: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
-)
+st.caption(t("ticker_example"))
+
 try:
     portfolio = parse_portfolio(symbol)
 except ValueError as e:
@@ -113,31 +136,31 @@ except ValueError as e:
     
 # Controllo portafoglio vuoto
 if not portfolio:
-    st.warning("Nessun ticker valido da elaborare.")
+    st.warning(t("portfolio_empty"))
     st.stop()
 # --------------------------------------------------
 # Barra mesi
 # --------------------------------------------------
 
 months = [
-    ("Gen", 1),
-    ("Feb", 2),
-    ("Mar", 3),
-    ("Apr", 4),
-    ("Mag", 5),
-    ("Giu", 6),
-    ("Lug", 7),
-    ("Ago", 8),
-    ("Set", 9),
-    ("Ott", 10),
-    ("Nov", 11),
-    ("Dic", 12),
+    (t("jan"), 1),
+    (t("feb"), 2),
+    (t("mar"), 3),
+    (t("apr"), 4),
+    (t("may"), 5),
+    (t("jun"), 6),
+    (t("jul"), 7),
+    (t("aug"), 8),
+    (t("sep"), 9),
+    (t("oct"), 10),
+    (t("nov"), 11),
+    (t("dec"), 12),
 ]
 
 if "selected_month" not in st.session_state:
     st.session_state.selected_month = 12
 
-st.markdown("### Mese")
+st.markdown(f"### {t('month')}")
 
 selected_month = st.session_state.selected_month
 
@@ -164,7 +187,7 @@ selected_month_label = next(
     if month_num == selected_month
 )
 
-st.caption(f"Mese selezionato: {selected_month_label}")
+st.caption(t("selected_month",month=selected_month_label,))
 
 
 # --------------------------------------------------
@@ -172,7 +195,7 @@ st.caption(f"Mese selezionato: {selected_month_label}")
 # --------------------------------------------------
 
 if portfolio:
-    with st.spinner("Download dati Yahoo Finance..."):
+    with st.spinner(t("downloading")):
 
         weighted_series = []
         weekly_tickers = []
@@ -192,7 +215,7 @@ if portfolio:
             if close.empty:
         
                 st.error(
-                    f"Ticker non trovato: {ticker}"
+                     t("ticker_not_found",ticker=ticker,)
                 )
         
                 st.stop()
@@ -251,14 +274,15 @@ if portfolio:
         )
 
         st.caption(
-            f"Storico comune disponibile dal "
-            f"{close.index[0]:%d/%m/%Y} → "
-            f"{close.index[-1]:%d/%m/%Y}"
+            t(
+                "common_history",
+                start=f"{close.index[0]:%d/%m/%Y}",
+                end=f"{close.index[-1]:%d/%m/%Y}",
+            )
         )
         
     if close.empty:
-
-        st.error("Ticker non trovato")
+        st.error(t("ticker_not_found", ticker=symbol))
 
     else:
         results_df = build_ytd_dataframe(
@@ -272,9 +296,8 @@ if portfolio:
         highs_df = build_new_highs_by_month(close)
         if results_df.empty:
 
-            st.warning(
-                "Nessun dato disponibile"
-            )
+            st.warning(t("no_data"))
+            
 
         else:
 
@@ -306,9 +329,7 @@ if portfolio:
             elif len(portfolio) <= 3:
                 title_name = symbol
             else:
-                title_name = (
-                    f"Portafoglio ({len(portfolio)} strumenti)"
-                )
+                title_name = t("portfolio_name",count=len(portfolio),)
 
             render_ytd_chart(
                 results_df,
@@ -337,7 +358,7 @@ if portfolio:
             # -----------------------------------
             daily_returns = close.pct_change().dropna()
 
-            st.markdown("### Block Bootstrap Monte Carlo")
+            st.markdown(f"### {t('bootstrap_title')}")
 
             # -----------------------------------
             # Warning cumulativo
@@ -346,23 +367,21 @@ if portfolio:
             if weekly_tickers:
 
                 ticker_list = ", ".join(
-                    f"{ticker} ({gap:.0f} giorni)"
+                    f"{ticker} ({gap:.0f} {t('days_label')})"
                     for ticker, gap in weekly_tickers
                 )
 
                 st.warning(
-                    "⚠️ Strumenti con quotazioni "
-                    "prevalentemente settimanali: "
-                    f"{ticker_list}. "
-                    "Questi strumenti potrebbero alterare "
-                    "le statistiche del Bootstrap giornaliero. "
-                    "Valuta di escluderli oppure utilizzare "
-                    "una simulazione settimanale."
+                    t(
+                        "weekly_warning",
+                        tickers=ticker_list,
+                    )
                 )
+
             render_help_montecarlo()
 
             n_simulations = st.number_input(
-                "Numero simulazioni",
+                t("simulations"),
                 min_value=100,
                 max_value=20000,
                 value=5000,
@@ -371,7 +390,7 @@ if portfolio:
             )
 
             block_size = st.number_input(
-                "Dimensione blocchi (sedute)",
+                t("block_size"),
                 min_value=1,
                 max_value=252,
                 value=20,
@@ -380,7 +399,7 @@ if portfolio:
             )
 
             n_days = st.number_input(
-                "Orizzonte simulazione (sedute)",
+                t("horizon"),
                 min_value=20,
                 max_value=2520,
                 value=252,
@@ -390,10 +409,13 @@ if portfolio:
             years_simulated = n_days / 252
 
             st.caption(
-                f"Orizzonte simulato: {n_days} sedute "
-                f"(circa {years_simulated:.2f} anni) | "
-                f"Blocchi: {block_size} sedute | "
-                f"Simulazioni: {n_simulations:,}"
+                t(
+                    "simulation_summary",
+                    days=n_days,
+                    years=years_simulated,
+                    blocks=block_size,
+                    simulations=n_simulations,
+                )
             )
 
             # -----------------------------------
@@ -445,14 +467,14 @@ if portfolio:
             # -----------------------------------
 
             if st.button(
-                "Avvia simulazione",
+                t("run_simulation"),
                 type="primary",
             ):
 
                 try:
 
                     with st.spinner(
-                        "Simulazione Monte Carlo in corso..."
+                        t("simulation_running")
                     ):
 
                         paths_df, final_returns = simulate_block_bootstrap(
@@ -470,7 +492,7 @@ if portfolio:
                         "n_days": int(n_days),
                     }
 
-                    st.success("Simulazione completata")
+                    st.success(t("simulation_completed"))
 
                 except ValueError as e:
 
