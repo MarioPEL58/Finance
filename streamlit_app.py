@@ -22,6 +22,7 @@ from services.bootstrap import (
 )
 from components.ytd_chart import (render_ytd_chart)
 from components.highs_chart import render_highs_chart
+from components.highs_scatter import (render_highs_scatter,)
 from components.kpi import render_kpi
 from components.render_table import (
     render_historical_table,
@@ -324,6 +325,7 @@ if portfolio:
             # grafico nuovi massimi
             # -----------------------------------
             render_highs_chart(highs_df)
+            render_highs_scatter(close)
 
             render_monthly_heatmap(
                 monthly_df,
