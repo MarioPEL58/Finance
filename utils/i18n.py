@@ -90,6 +90,7 @@ def init_language(CONFIG):
         format_func=lambda x: {
             "it": "🇮🇹 Italiano",
             "en": "🇬🇧 English",
+            "de": "🇩🇪 Deutsch",
         }[x],
         label_visibility="collapsed",
         key="language_selector",

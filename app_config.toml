@@ -461,3 +461,223 @@ Annualized values are calculated separately for each simulation.
 
 Simulations rely exclusively on available historical data and do not represent certain predictions of future returns.
 """
+
+# ------------------------------------------
+# DEUTSCHE ÜBERSETZUNGEN
+# ------------------------------------------
+
+[lang.de]
+
+# HEADER
+subtitle = "Analyse der Saisonalität und historischer Renditen"
+
+# WÄHRUNG
+currency = "Portfoliowährung"
+currency_help = "Währung, in der die Renditen berechnet werden."
+returns_currency = "Renditen berechnet in {currency}"
+
+# PORTFOLIO BUILDER
+portfolio_builder = "Portfolio Builder"
+
+# EINGABE
+ticker = "Ticker / Formel"
+ticker_help = "Gib einen einzelnen Ticker oder eine Portfolioformel ein."
+ticker_empty = "Bitte einen Ticker oder eine Portfolioformel eingeben."
+ticker_example = "Beispiel: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
+portfolio_empty = "Keine gültigen Ticker zur Verarbeitung vorhanden."
+
+# MONATE
+month = "Monat"
+selected_month = "Ausgewählter Monat: {month}"
+jan = "Jan"
+feb = "Feb"
+mar = "Mär"
+apr = "Apr"
+may = "Mai"
+jun = "Jun"
+jul = "Jul"
+aug = "Aug"
+sep = "Sep"
+oct = "Okt"
+nov = "Nov"
+dec = "Dez"
+
+days_label = "Tage"
+
+# DATENDOWNLOAD
+downloading = "Yahoo-Finance-Daten werden heruntergeladen..."
+ticker_not_found = "Ticker nicht gefunden: {ticker}"
+no_data = "Keine Daten verfügbar"
+common_history = "Gemeinsamer Datenzeitraum vom {start} bis {end}"
+portfolio_name = "Portfolio ({count} Instrumente)"
+
+# BOOTSTRAP
+bootstrap_title = "Block-Bootstrap-Monte-Carlo"
+
+weekly_warning = "⚠️ Instrumente mit überwiegend wöchentlichen Kursnotierungen: {tickers}. Diese Instrumente können die Statistik des täglichen Bootstraps beeinflussen. Erwäge, sie auszuschließen oder eine wöchentliche Simulation zu verwenden."
+
+simulations = "Anzahl der Simulationen"
+block_size = "Blockgröße (Handelstage)"
+horizon = "Simulationshorizont (Handelstage)"
+
+simulation_summary = "Simulationshorizont: {days} Handelstage (ca. {years:.2f} Jahre) | Blockgröße: {blocks} Handelstage | Simulationen: {simulations:,}"
+
+run_simulation = "Simulation starten"
+simulation_running = "Monte-Carlo-Simulation läuft..."
+simulation_completed = "Simulation abgeschlossen"
+
+# PORTFOLIO BUILDER
+builder_title = "Portfolio Builder"
+builder_preset = "Vordefiniertes Portfolio"
+builder_ticker = "Yahoo-Ticker"
+builder_weight = "Gewichtung (%)"
+builder_asset = "Anlageklasse"
+
+builder_search_title = "ISIN-Suche"
+builder_search_select = "Zu suchende ISIN"
+builder_search_button = "ISIN suchen"
+builder_resolved_ticker = "Gefundener Yahoo-Ticker"
+builder_apply_ticker = "Ticker übernehmen"
+
+builder_empty = "Bitte mindestens ein Instrument eingeben."
+builder_invalid = "Bitte für jedes Instrument einen Ticker und eine Gewichtung eingeben."
+builder_positive_weight = "Jedes Instrument muss eine positive Gewichtung haben."
+builder_duplicate = "Doppelte Ticker vorhanden."
+builder_total_weight = "Gesamtgewichtung"
+builder_weight_error = "Die Summe der Gewichtungen muss 100 % betragen."
+builder_resolve_isin = "Bitte alle ISINs auflösen, bevor das Portfolio übernommen wird."
+
+builder_apply = "Portfolio übernehmen"
+
+# KPI
+kpi_average = "Durchschnitt"
+kpi_median = "Median"
+kpi_cagr = "CAGR"
+kpi_positive_years = "% positive Jahre"
+kpi_best_year = "Bestes Jahr"
+kpi_worst_year = "Schlechtestes Jahr"
+
+# YTD CHART
+ytd_chart_title = "{name} - YTD-Rendite bis {month}"
+ytd_chart_average = "Durchschnitt {value:.1f}%"
+ytd_axis_year = "Jahr"
+ytd_axis_performance = "Rendite (%)"
+
+# TABELLEN
+table_history = "Historische Renditen"
+table_heatmap_view = "Heatmap-Ansicht"
+table_monthly = "Monatlich"
+table_cumulative = "Kumuliert"
+table_year = "Jahr"
+table_return = "Rendite (%)"
+table_total = "Gesamt"
+summary_highs_lows = "Hochs und Tiefs"
+
+# NEUE HÖCHSTSTÄNDE
+highs_title = "Neue Höchststände"
+highs_chart_title = "Monate mit neuen Jahreshöchstständen"
+highs_axis_month = "Monat"
+highs_axis_count = "Neue Höchststände"
+
+# HIGHS SCATTER
+scatter_no_data = "Nicht genügend historische Daten für das Diagramm der neuen Jahreshöchststände."
+scatter_title = "Neue Jahreshöchststände vs. Rendite"
+scatter_show_years = "Jahresbeschriftungen anzeigen"
+scatter_hover_year = "Jahr"
+scatter_hover_return = "Rendite"
+scatter_hover_highs = "Neue Höchststände"
+scatter_trend_line = "Trendlinie"
+scatter_trend_hover = "Trend"
+scatter_axis_x = "Anzahl neuer Jahreshöchststände"
+scatter_axis_y = "Jahresrendite (%)"
+
+# BOOTSTRAP CHART
+boot_no_results = "Keine gültigen Simulationsergebnisse"
+boot_invalid_horizon = "Ungültiger Simulationshorizont"
+
+boot_return_type = "Renditeart"
+boot_annualized = "Annualisiert"
+boot_cumulative = "Kumuliert"
+
+boot_distribution = "Verteilung der simulierten Renditen"
+boot_horizon_info = "Horizont: {days} Handelstage (ca. {years:.2f} Jahre) | {return_type} Rendite"
+
+boot_average = "Durchschnitt"
+boot_median = "Median"
+boot_p5 = "5. Perzentil"
+boot_p95 = "95. Perzentil"
+boot_negative = "Negative Simulationen"
+
+boot_hist_title = "Verteilung der Renditen ({return_type})"
+boot_axis_return = "Rendite ({return_type}) (%)"
+boot_axis_count = "Anzahl der Simulationen"
+
+boot_legend = "🔵 Durchschnitt | 🟡 Median | 🔴 5. Perzentil | 🟢 95. Perzentil"
+
+# BOOTSTRAP PATHS
+boot_no_paths = "Keine Simulationspfade verfügbar"
+boot_show_paths = "100 simulierte Pfade anzeigen"
+
+boot_band_5_95 = "5.–95. Perzentil"
+boot_band_25_75 = "25.–75. Perzentil"
+
+boot_paths_title = "Entwicklung der Monte-Carlo-Simulationen"
+boot_paths_x = "Simulierte Handelstage"
+boot_paths_y = "Kumulierte Rendite (%)"
+
+# MONTE CARLO HELP
+mc_help_title = "ℹ️ Wie funktioniert die Simulation?"
+
+mc_help_simulations = "Anzahl der erzeugten Monte-Carlo-Szenarien. Jede Simulation erstellt einen alternativen Verlauf auf Basis historischer Renditen. Eine höhere Anzahl führt zu einer stabileren geschätzten Verteilung, erhöht jedoch die Rechenzeit."
+
+mc_help_blocks = "Anzahl aufeinanderfolgender historischer Handelstage, die bei der Stichprobenziehung zusammengehalten werden. Kleinere Blöcke mischen die Renditen stärker, während größere Blöcke längere historische Abfolgen erhalten."
+
+mc_help_horizon = "Dauer jedes simulierten Pfades, ausgedrückt in Handelstagen. Ungefähr 252 Handelstage entsprechen einem Jahr, 504 zwei Jahren und 1260 fünf Jahren. Bei Horizonten von mehr als 252 Handelstagen können auch annualisierte Renditen angezeigt werden."
+
+mc_help_text = """
+Der **Block-Bootstrap-Monte-Carlo-Ansatz** erzeugt alternative Szenarien, indem Blöcke tatsächlich beobachteter historischer Tagesrenditen kombiniert werden.
+
+### Funktionsweise
+
+1. Berechnung der historischen Tagesrenditen.
+2. Zufällige Auswahl von Blöcken aufeinanderfolgender Handelstage.
+3. Kombination der Blöcke zu neuen Simulationspfaden.
+4. Wiederholung des Vorgangs entsprechend der gewünschten Anzahl von Simulationen.
+5. Berechnung der Verteilung der Endrenditen.
+
+### Parameter
+
+**Anzahl der Simulationen**
+
+Gibt an, wie viele alternative Simulationspfade erzeugt werden.
+
+**Blockgröße**
+
+Gibt an, wie viele aufeinanderfolgende historische Handelstage bei der Stichprobenziehung zusammengehalten werden.
+
+**Simulationshorizont**
+
+Gibt die Dauer jeder Simulation an. Ungefähr 252 Handelstage entsprechen einem Jahr.
+
+### Interpretation der Ergebnisse
+
+- **Durchschnitt:** durchschnittliche Rendite aller Simulationen.
+- **Median:** mittlerer Wert der Renditeverteilung.
+- **5. Perzentil:** Schwellenwert, unter dem 5 % der simulierten Renditen liegen.
+- **95. Perzentil:** Schwellenwert, unter dem 95 % der simulierten Renditen liegen.
+- **Negative Simulationen:** Anteil der Simulationspfade mit negativer Endrendite.
+
+### Kumulierte und annualisierte Renditen
+
+Die kumulierte Rendite beschreibt die gesamte Kapitalveränderung über den vollständigen Simulationshorizont.
+
+Bei Simulationen mit mehr als 252 Handelstagen kann zusätzlich die annualisierte Rendite angezeigt werden.
+
+Die annualisierte Rendite entspricht der äquivalenten jährlichen Wachstumsrate mit Zinseszinseffekt, die sich aus der kumulierten Rendite ergibt.
+
+Die annualisierten Werte werden für jeden Simulationspfad separat berechnet.
+
+### Einschränkungen
+
+Die Simulationen basieren ausschließlich auf verfügbaren historischen Daten und stellen keine sicheren Prognosen zukünftiger Renditen dar.
+"""
