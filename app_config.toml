@@ -108,6 +108,139 @@ builder_weight_error = "La somma dei pesi deve essere 100%."
 builder_resolve_isin = "Risolvi gli ISIN prima di applicare il portafoglio."
 
 builder_apply = "Applica portafoglio"
+# KPI
+kpi_average = "Media"
+kpi_median = "Mediana"
+kpi_cagr = "CAGR"
+kpi_positive_years = "% Anni Positivi"
+kpi_best_year = "Miglior Anno"
+kpi_worst_year = "Peggior Anno"
+
+# YTD CHART
+ytd_chart_title = "{name} - Performance YTD fino a {month}"
+ytd_chart_average = "Media {value:.1f}%"
+ytd_axis_year = "Anno"
+ytd_axis_performance = "Rendimento (%)"
+
+# TABELLE
+table_history = "Storico"
+table_heatmap_view = "Vista heatmap"
+table_monthly = "Mensile"
+table_cumulative = "Cumulata"
+table_year = "Anno"
+table_return = "Rendimento (%)"
+table_total = "Totale"
+summary_highs_lows = "Alti e Bassi"
+
+# NUOVI MASSIMI
+highs_title = "Nuovi Massimi"
+highs_chart_title = "Mesi con nuovi massimi annuali"
+highs_axis_month = "Mese"
+highs_axis_count = "Nuovi massimi"
+
+# HIGHS SCATTER
+scatter_no_data = "Storico insufficiente per il grafico dei nuovi massimi annuali."
+scatter_title = "Nuovi massimi annuali vs Rendimento"
+scatter_show_years = "Mostra etichette anni"
+scatter_hover_year = "Anno"
+scatter_hover_return = "Rendimento"
+scatter_hover_highs = "Nuovi massimi"
+scatter_trend_line = "Linea di tendenza"
+scatter_trend_hover = "Tendenza"
+scatter_axis_x = "Numero nuovi massimi annuali"
+scatter_axis_y = "Rendimento annuale (%)"
+
+# BOOTSTRAP CHART
+boot_no_results = "Nessun risultato valido della simulazione"
+boot_invalid_horizon = "Orizzonte simulato non valido"
+
+boot_return_type = "Tipo rendimento"
+boot_annualized = "Annualizzato"
+boot_cumulative = "Cumulato"
+
+boot_distribution = "Distribuzione dei rendimenti simulati"
+boot_horizon_info = "Orizzonte: {days} sedute (circa {years:.2f} anni) | Rendimento {return_type}"
+
+boot_average = "Media"
+boot_median = "Mediana"
+boot_p5 = "Percentile 5%"
+boot_p95 = "Percentile 95%"
+boot_negative = "Simulazioni negative"
+
+boot_hist_title = "Distribuzione rendimenti {return_type}"
+boot_axis_return = "Rendimento {return_type} (%)"
+boot_axis_count = "Numero simulazioni"
+
+boot_legend = "🔵 Media | 🟡 Mediana | 🔴 Percentile 5% | 🟢 Percentile 95%"
+
+# BOOTSTRAP PATHS
+boot_no_paths = "Nessuna traiettoria disponibile"
+boot_show_paths = "Mostra 100 traiettorie simulate"
+
+boot_band_5_95 = "Percentili 5%-95%"
+boot_band_25_75 = "Percentili 25%-75%"
+
+boot_paths_title = "Evoluzione delle simulazioni Monte Carlo"
+boot_paths_x = "Sedute simulate"
+boot_paths_y = "Rendimento cumulato (%)"
+
+# MONTE CARLO HELP
+
+mc_help_title = "ℹ️ Come funziona la simulazione?"
+
+mc_help_simulations = "Numero di scenari Monte Carlo generati. Ogni simulazione costruisce una traiettoria alternativa utilizzando rendimenti storici. Un numero maggiore rende più stabile la distribuzione stimata, ma aumenta il tempo di calcolo."
+
+mc_help_blocks = "Numero di sedute storiche consecutive mantenute insieme durante il campionamento. Blocchi più piccoli mescolano maggiormente i rendimenti; blocchi più grandi conservano sequenze storiche più lunghe."
+
+mc_help_horizon = "Durata di ogni traiettoria simulata, espressa in sedute di mercato. Indicativamente 252 sedute corrispondono a un anno, 504 a due anni e 1260 a cinque anni. Per orizzonti superiori a 252 sedute puoi visualizzare anche i rendimenti annualizzati."
+
+mc_help_text = """
+Il **Block Bootstrap Monte Carlo** genera scenari alternativi combinando blocchi di rendimenti giornalieri realmente osservati.
+
+### Come funziona
+
+1. Calcola i rendimenti giornalieri storici.
+2. Estrae casualmente blocchi di sedute consecutive.
+3. Combina i blocchi per costruire nuove traiettorie.
+4. Ripete il procedimento per il numero di simulazioni richiesto.
+5. Calcola la distribuzione dei rendimenti finali.
+
+### Parametri
+
+**Numero simulazioni**
+
+Indica quante traiettorie alternative vengono generate.
+
+**Dimensione blocchi**
+
+Indica quante sedute storiche consecutive vengono mantenute insieme durante il campionamento.
+
+**Orizzonte simulato**
+
+Indica la durata di ogni simulazione. Indicativamente 252 sedute corrispondono a un anno.
+
+### Interpretazione dei risultati
+
+- **Media:** rendimento medio delle simulazioni.
+- **Mediana:** rendimento centrale.
+- **Percentile 5%:** soglia inferiore del 5% degli scenari.
+- **Percentile 95%:** soglia inferiore del 95% degli scenari.
+- **Simulazioni negative:** percentuale delle traiettorie con rendimento finale negativo.
+
+### Rendimento cumulato e annualizzato
+
+Il rendimento cumulato rappresenta la variazione complessiva del capitale durante l'intero orizzonte simulato.
+
+Per simulazioni superiori a 252 sedute viene mostrata anche la possibilità di visualizzare il rendimento annualizzato.
+
+Il rendimento annualizzato rappresenta il tasso annuo composto equivalente al rendimento cumulato ottenuto.
+
+I valori annualizzati vengono calcolati separatamente per ciascuna simulazione.
+
+### Limiti
+
+Le simulazioni utilizzano esclusivamente lo storico disponibile e non rappresentano previsioni certe dei rendimenti futuri.
+"""
 
 # ------------------------------------------
 # ENGLISH TRANSLATIONS
@@ -194,3 +327,137 @@ builder_weight_error = "Portfolio weights must add up to 100%."
 builder_resolve_isin = "Resolve all ISINs before applying the portfolio."
 
 builder_apply = "Apply portfolio"
+
+# KPI
+kpi_average = "Average"
+kpi_median = "Median"
+kpi_cagr = "CAGR"
+kpi_positive_years = "% Positive Years"
+kpi_best_year = "Best Year"
+kpi_worst_year = "Worst Year"
+
+# YTD CHART
+ytd_chart_title = "{name} - YTD Performance through {month}"
+ytd_chart_average = "Average {value:.1f}%"
+ytd_axis_year = "Year"
+ytd_axis_performance = "Return (%)"
+
+# TABLES
+table_history = "Historical Performance"
+table_heatmap_view = "Heatmap view"
+table_monthly = "Monthly"
+table_cumulative = "Cumulative"
+table_year = "Year"
+table_return = "Return (%)"
+table_total = "Total"
+summary_highs_lows = "Highs and Lows"
+
+# NEW HIGHS
+highs_title = "New Highs"
+highs_chart_title = "Months with New Annual Highs"
+highs_axis_month = "Month"
+highs_axis_count = "New highs"
+
+# HIGHS SCATTER
+scatter_no_data = "Insufficient history for the annual new highs chart."
+scatter_title = "Annual New Highs vs Return"
+scatter_show_years = "Show year labels"
+scatter_hover_year = "Year"
+scatter_hover_return = "Return"
+scatter_hover_highs = "New highs"
+scatter_trend_line = "Trend line"
+scatter_trend_hover = "Trend"
+scatter_axis_x = "Number of annual new highs"
+scatter_axis_y = "Annual return (%)"
+
+# BOOTSTRAP CHART
+boot_no_results = "No valid simulation results"
+boot_invalid_horizon = "Invalid simulation horizon"
+
+boot_return_type = "Return type"
+boot_annualized = "Annualized"
+boot_cumulative = "Cumulative"
+
+boot_distribution = "Distribution of simulated returns"
+boot_horizon_info = "Horizon: {days} trading days (approximately {years:.2f} years) | {return_type} return"
+
+boot_average = "Average"
+boot_median = "Median"
+boot_p5 = "5th percentile"
+boot_p95 = "95th percentile"
+boot_negative = "Negative simulations"
+
+boot_hist_title = "Distribution of {return_type} returns"
+boot_axis_return = "{return_type} return (%)"
+boot_axis_count = "Number of simulations"
+
+boot_legend = "🔵 Average | 🟡 Median | 🔴 5th percentile | 🟢 95th percentile"
+
+# BOOTSTRAP PATHS
+boot_no_paths = "No simulation paths available"
+boot_show_paths = "Show 100 simulated paths"
+
+boot_band_5_95 = "5th–95th percentile"
+boot_band_25_75 = "25th–75th percentile"
+
+boot_paths_title = "Evolution of Monte Carlo simulations"
+boot_paths_x = "Simulated trading days"
+boot_paths_y = "Cumulative return (%)"
+
+# MONTE CARLO HELP
+
+mc_help_title = "ℹ️ How does the simulation work?"
+
+mc_help_simulations = "Number of Monte Carlo scenarios generated. Each simulation builds an alternative path using historical returns. A higher number produces a more stable estimated distribution but increases computation time."
+
+mc_help_blocks = "Number of consecutive historical trading days kept together during sampling. Smaller blocks mix returns more frequently, while larger blocks preserve longer historical sequences."
+
+mc_help_horizon = "Duration of each simulated path, expressed in trading days. Approximately 252 trading days correspond to one year, 504 to two years, and 1260 to five years. For horizons longer than 252 trading days, annualized returns can also be displayed."
+
+mc_help_text = """
+The **Block Bootstrap Monte Carlo** generates alternative scenarios by combining blocks of historically observed daily returns.
+
+### How it works
+
+1. Calculates historical daily returns.
+2. Randomly samples blocks of consecutive trading days.
+3. Combines the blocks to construct new paths.
+4. Repeats the process for the requested number of simulations.
+5. Calculates the distribution of final returns.
+
+### Parameters
+
+**Number of simulations**
+
+Specifies how many alternative paths are generated.
+
+**Block size**
+
+Specifies how many consecutive historical trading days are kept together during sampling.
+
+**Simulation horizon**
+
+Specifies the duration of each simulation. Approximately 252 trading days correspond to one year.
+
+### Interpreting the results
+
+- **Average:** mean return across simulations.
+- **Median:** central return.
+- **5th percentile:** lower threshold of the bottom 5% of scenarios.
+- **95th percentile:** threshold below which 95% of scenarios fall.
+- **Negative simulations:** percentage of paths with a negative final return.
+
+### Cumulative and annualized returns
+
+Cumulative return represents the total change in capital over the entire simulated horizon.
+
+For simulations longer than 252 trading days, annualized returns can also be displayed.
+
+Annualized return represents the equivalent compounded annual rate corresponding to the cumulative return.
+
+Annualized values are calculated separately for each simulation.
+
+### Limitations
+
+Simulations rely exclusively on available historical data and do not represent certain predictions of future returns.
+"""

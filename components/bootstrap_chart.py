@@ -3,6 +3,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
+from utils.i18n import t
 
 
 def render_bootstrap_chart(
@@ -25,15 +26,11 @@ def render_bootstrap_chart(
     ).dropna()
 
     if returns.empty:
-        st.warning(
-            "Nessun risultato valido della simulazione"
-        )
+        st.warning(t("boot_no_results"))
         return
 
     if n_days <= 0:
-        st.error(
-            "Orizzonte simulato non valido"
-        )
+        st.error(t("boot_invalid_horizon"))
         return
 
     # -----------------------------------
@@ -47,12 +44,16 @@ def render_bootstrap_chart(
         ) * 100
 
         return_view = st.radio(
-            "Tipo rendimento",
+            t("boot_return_type"),
             ["Annualizzato", "Cumulato"],
             horizontal=True,
+            format_func=lambda x: (
+                t("boot_annualized")
+                if x == "Annualizzato"
+                else t("boot_cumulative")
+            ),
             key="bootstrap_return_view",
         )
-
         if return_view == "Annualizzato":
             plot_returns = annualized_returns
         else:
@@ -82,15 +83,23 @@ def render_bootstrap_chart(
     # -----------------------------------
 
     st.markdown(
-        "#### Distribuzione dei rendimenti simulati"
+        f"#### {t('boot_distribution')}"
     )
 
     years_simulated = n_days / 252
 
+    return_type_label = (
+        t("boot_annualized").lower()
+        if return_view == "Annualizzato"
+        else t("boot_cumulative").lower()
+    )
     st.caption(
-        f"Orizzonte: {n_days} sedute "
-        f"(circa {years_simulated:.2f} anni) | "
-        f"Rendimento {return_view.lower()}"
+        t(
+            "boot_horizon_info",
+            days=n_days,
+            years=years_simulated,
+            return_type=return_type_label,
+        )
     )
 
     # -----------------------------------
@@ -99,30 +108,11 @@ def render_bootstrap_chart(
 
     c1, c2, c3, c4, c5 = st.columns(5)
 
-    c1.metric(
-        "Media",
-        f"{avg:.2f}%"
-    )
-
-    c2.metric(
-        "Mediana",
-        f"{median:.2f}%"
-    )
-
-    c3.metric(
-        "Percentile 5%",
-        f"{p5:.2f}%"
-    )
-
-    c4.metric(
-        "Percentile 95%",
-        f"{p95:.2f}%"
-    )
-
-    c5.metric(
-        "Simulazioni negative",
-        f"{negative_pct:.1f}%"
-    )
+    c1.metric(t("boot_average"), f"{avg:.2f}%")
+    c2.metric(t("boot_median"), f"{median:.2f}%")
+    c3.metric(t("boot_p5"), f"{p5:.2f}%")
+    c4.metric(t("boot_p95"), f"{p95:.2f}%")
+    c5.metric(t("boot_negative"), f"{negative_pct:.1f}%")
 
     # -----------------------------------
     # Istogramma
@@ -138,9 +128,9 @@ def render_bootstrap_chart(
         plot_df,
         x="Performance",
         nbins=60,
-        title=(
-            f"Distribuzione rendimenti "
-            f"{return_view.lower()}"
+        title=t(
+            "boot_hist_title",
+            return_type=return_type_label,
         ),
     )
 
@@ -199,10 +189,11 @@ def render_bootstrap_chart(
     fig.update_layout(
         height=500,
         showlegend=False,
-        xaxis_title=(
-            f"Rendimento {return_view.lower()} (%)"
+        xaxis_title=t(
+            "boot_axis_return",
+            return_type=return_type_label,
         ),
-        yaxis_title="Numero simulazioni",
+        yaxis_title=t("boot_axis_count"),
         bargap=0.05,
     )
 
@@ -215,26 +206,21 @@ def render_bootstrap_chart(
     # Legenda
     # -----------------------------------
 
-    st.caption(
-        "🔵 Media | "
-        "🟡 Mediana | "
-        "🔴 Percentile 5% | "
-        "🟢 Percentile 95%"
-    )
+    st.caption(t("boot_legend"))
 
 def render_bootstrap_paths(
     paths_df: pd.DataFrame,
 ):
 
     if paths_df is None or paths_df.empty:
-        st.warning("Nessuna traiettoria disponibile")
+        st.warning(t("boot_no_paths"))
         return
     # -----------------------------------
     # Opzioni visualizzazione
     # -----------------------------------
 
     show_paths = st.toggle(
-        "Mostra 100 traiettorie simulate",
+        t("boot_show_paths"),
         value=False,
         key="bootstrap_show_paths",
     )
@@ -325,7 +311,7 @@ def render_bootstrap_paths(
             fill="tonexty",
             fillcolor="rgba(68,114,196,0.15)",
             line=dict(width=0),
-            name="Percentili 5%-95%",
+            name=t("boot_band_5_95"),
             hoverinfo="skip",
         )
     )
@@ -350,7 +336,7 @@ def render_bootstrap_paths(
             fill="tonexty",
             fillcolor="rgba(68,114,196,0.35)",
             line=dict(width=0),
-            name="Percentili 25%-75%",
+            name=t("boot_band_25_75"),
             hoverinfo="skip",
         )
     )
@@ -361,7 +347,7 @@ def render_bootstrap_paths(
             x=x,
             y=median,
             mode="lines",
-            name="Mediana",
+            name=t("boot_median"),
             line=dict(
                 color="#FFD700",
                 width=3,
@@ -377,9 +363,9 @@ def render_bootstrap_paths(
     )
 
     fig.update_layout(
-        title="Evoluzione delle simulazioni Monte Carlo",
-        xaxis_title="Sedute simulate",
-        yaxis_title="Rendimento cumulato (%)",
+        title=t("boot_paths_title"),
+        xaxis_title=t("boot_paths_x"),
+        yaxis_title=t("boot_paths_y"),
         height=550,
         hovermode="x unified",
     )

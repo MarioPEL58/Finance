@@ -1,5 +1,5 @@
 import streamlit as st
-
+from utils.i18n import t
 
 def render_kpi(results_df, close):
 
@@ -39,37 +39,37 @@ def render_kpi(results_df, close):
 
     with c1:
         st.metric(
-            "Media",
+            t("kpi_average"),
             f"{avg_perf:.2f}%"
         )
 
     with c2:
         st.metric(
-            "Mediana",
+            t("kpi_median"),
             f"{median_perf:.2f}%"
         )
 
     with c3:
         st.metric(
-            "CAGR",
+            t("kpi_cagr"),
             f"{cagr:.2f}%"
         )
 
     with c4:
         st.metric(
-            "% Anni Positivi",
+            t("kpi_positive_years"),
             f"{positive_pct:.1f}%"
         )
 
     with c5:
         st.metric(
-            "Miglior Anno",
+            t("kpi_best_year"),
             f"{best_perf:.2f}%"
         )
 
     with c6:
         st.metric(
-            "Peggior Anno",
+            t("kpi_worst_year"),
             f"{worst_perf:.2f}%"
         )
 

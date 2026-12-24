@@ -35,9 +35,6 @@ from components.bootstrap_chart import (
 )
 from components.help_montecarlo import (
     render_help_montecarlo,
-    HELP_SIMULATIONS,
-    HELP_BLOCK_SIZE,
-    HELP_HORIZON,
 )
 from services.currency import convert_currency
 from components.portfolio_builder import (
@@ -386,7 +383,7 @@ if portfolio:
                 max_value=20000,
                 value=5000,
                 step=500,
-                help=HELP_SIMULATIONS,
+                help=t("mc_help_simulations"),
             )
 
             block_size = st.number_input(
@@ -395,7 +392,7 @@ if portfolio:
                 max_value=252,
                 value=20,
                 step=1,
-                help=HELP_BLOCK_SIZE,
+                help=t("mc_help_blocks"),
             )
 
             n_days = st.number_input(
@@ -404,7 +401,7 @@ if portfolio:
                 max_value=2520,
                 value=252,
                 step=20,
-                help=HELP_HORIZON,
+                help=t("mc_help_horizon"),
             )
             years_simulated = n_days / 252
 

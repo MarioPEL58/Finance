@@ -1,5 +1,5 @@
 import streamlit as st
-
+from utils.i18n import t
 
 def render_monthly_summary_old (
     summary
@@ -60,7 +60,7 @@ def render_monthly_summary(summary):
     with cols[0]:
 
         st.markdown(
-            "**Alti e Bassi**"
+            f"**{t('summary_highs_lows')}**"
         )
 
     for i, month in enumerate(month_names):

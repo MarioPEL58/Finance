@@ -1,6 +1,6 @@
 import streamlit as st
 import plotly.express as px
-
+from utils.i18n import t
 
 def render_ytd_chart(
     results_df,
@@ -21,14 +21,19 @@ def render_ytd_chart(
         chart_df,
         x="Anno",
         y="Performance",
+        labels={
+            "Anno": t("ytd_axis_year"),
+            "Performance": t("ytd_axis_performance"),
+        },
         color="Colore",
         color_discrete_map={
             "green": "#2ca02c",
             "red": "#d62728",
         },
-        title=(
-            f"{title_name} - Performance YTD "
-            f"fino a {selected_month_label}"
+        title=t(
+            "ytd_chart_title",
+            name=title_name,
+            month=selected_month_label,
         ),
     )
 
@@ -43,7 +48,7 @@ def render_ytd_chart(
         line_dash="dash",
         line_color="#00BFFF",
         line_width=2,
-        annotation_text=f"Media {avg_perf:.1f}%",
+        annotation_text=t("ytd_chart_average",value=avg_perf,),
         annotation_position="top right",
     )
 

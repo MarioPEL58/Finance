@@ -1,6 +1,7 @@
 import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
+from utils.i18n import t
 import numpy as np
 from datetime import date
 
@@ -71,17 +72,13 @@ def render_highs_scatter(close):
     df = build_highs_scatter_dataframe(close)
 
     if df.empty:
-        st.info(
-            "Storico insufficiente per il grafico "
-            "dei nuovi massimi annuali."
-        )
+        st.info(t("scatter_no_data"))
         return
 
-    st.markdown(
-        "### Nuovi massimi annuali vs Performance"
-    )
+    st.markdown(f"### {t('scatter_title')}")
+
     show_years = st.toggle(
-        "Mostra etichette anni",
+        t("scatter_show_years"),
         value=False,
         key="highs_scatter_show_years",
     )
@@ -139,10 +136,16 @@ def render_highs_scatter(close):
                     performance_label,
                     int(row["Nuovi massimi"]),
                 ]],
+                # hovertemplate=(
+                #     "<b>Anno %{customdata[0]}</b><br>"
+                #     "Performance: %{customdata[1]}%<br>"
+                #     "Nuovi massimi: %{customdata[2]}"
+                #     "<extra></extra>"
+                # ),
                 hovertemplate=(
-                    "<b>Anno %{customdata[0]}</b><br>"
-                    "Performance: %{customdata[1]}%<br>"
-                    "Nuovi massimi: %{customdata[2]}"
+                    f"<b>{t('scatter_hover_year')} %{{customdata[0]}}</b><br>"
+                    f"{t('scatter_hover_return')}: %{{customdata[1]}}<br>"
+                    f"{t('scatter_hover_highs')}: %{{customdata[2]}}"
                     "<extra></extra>"
                 ),
                 showlegend=False,
@@ -174,14 +177,14 @@ def render_highs_scatter(close):
                 x=x_trend,
                 y=y_trend,
                 mode="lines",
-                name="Linea di tendenza",
+                name=t("scatter_trend_line"),
                 line=dict(
                     color="#00BFFF",
                     width=2,
                     dash="dash",
                 ),
                 hovertemplate=(
-                    "Tendenza: %{y:.2f}%"
+                    f"{t('scatter_trend_hover')}: %{{y:.2f}}%"
                     "<extra></extra>"
                 ),
             )
@@ -201,8 +204,8 @@ def render_highs_scatter(close):
     # -----------------------------------
 
     fig.update_layout(
-        xaxis_title="Numero nuovi massimi annuali",
-        yaxis_title="Rendimento annuale (%)",
+        xaxis_title=t("scatter_axis_x"),
+        yaxis_title=t("scatter_axis_y"),
         height=550,
         hovermode="closest",
     )
