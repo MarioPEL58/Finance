@@ -47,6 +47,7 @@ ticker_help = "Inserisci un ticker singolo o una formula di portafoglio."
 ticker_empty = "Inserisci un ticker o una formula di portafoglio."
 ticker_example = "Esempio: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
 portfolio_empty = "Nessun ticker valido da elaborare."
+insufficient_history = "Storico insufficiente per l'analisi selezionata. I dati disponibili iniziano il {start}, ma non comprendono un anno completo utilizzabile per le statistiche storiche."
 
 # MESI
 month = "Mese"
@@ -265,6 +266,7 @@ ticker_help = "Enter a single ticker or a portfolio formula."
 ticker_empty = "Enter a ticker or a portfolio formula."
 ticker_example = "Example: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
 portfolio_empty = "No valid tickers to process."
+insufficient_history = "Insufficient history for the selected analysis. Available data starts on {start}, but does not include a complete year suitable for historical statistics."
 
 # MONTHS
 month = "Month"
@@ -485,6 +487,7 @@ ticker_help = "Gib einen einzelnen Ticker oder eine Portfolioformel ein."
 ticker_empty = "Bitte einen Ticker oder eine Portfolioformel eingeben."
 ticker_example = "Beispiel: MSFT | 60% CSSPX.MI + 20% EIMI.MI + 20% AGGH.MI"
 portfolio_empty = "Keine gültigen Ticker zur Verarbeitung vorhanden."
+insufficient_history = "Unzureichende historische Daten für die ausgewählte Analyse. Die verfügbaren Daten beginnen am {start}, umfassen jedoch kein vollständiges Jahr für die historische Auswertung."
 
 # MONATE
 month = "Monat"
