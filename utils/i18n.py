@@ -91,7 +91,7 @@ def init_language(CONFIG):
             "it": "🇮🇹 Italiano",
             "en": "🇬🇧 English",
             "de": "🇩🇪 Deutsch",
-        }[x],
+        }.get(x, str(x)),
         label_visibility="collapsed",
         key="language_selector",
     )
