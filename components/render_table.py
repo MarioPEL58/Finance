@@ -4,6 +4,10 @@ from utils.i18n import t
 from services.seasonality import color_monthly_table
 from components.monthly_summary import render_monthly_summary
 
+def save_heatmap_selection():
+    st.session_state["heatmap_selection"] = (
+        st.session_state["heatmap_view"]
+    )
 
 def render_historical_table(results_df):
 
@@ -33,6 +37,15 @@ def render_monthly_heatmap(
     summary,
 ):
 
+    # Stato persistente indipendente dal widget
+    if "heatmap_selection" not in st.session_state:
+        st.session_state["heatmap_selection"] = "Mensile"
+
+    # Ripristina la scelta prima di creare il widget
+    st.session_state["heatmap_view"] = (
+        st.session_state["heatmap_selection"]
+    )
+
     table_view = st.radio(
         t("table_heatmap_view"),
         ["Mensile", "Cumulata"],
@@ -43,6 +56,7 @@ def render_monthly_heatmap(
             else t("table_cumulative")
         ),
         key="heatmap_view",
+        on_change=save_heatmap_selection,
     )
 
     selected_df = (
