@@ -126,6 +126,16 @@ def build_monthly_dataframe(
 
     monthly_df = pd.DataFrame(rows)
 
+    if monthly_df.empty:
+        return pd.DataFrame(
+            columns=[
+                "Anno",
+                "Gen", "Feb", "Mar", "Apr",
+                "Mag", "Giu", "Lug", "Ago",
+                "Set", "Ott", "Nov", "Dic",
+                "Totale",
+            ]
+        )
     month_names = {
         1: "Gen",
         2: "Feb",
@@ -239,6 +249,16 @@ def build_cumulative_dataframe(
 
     cumulative_df = pd.DataFrame(rows)
 
+    if cumulative_df.empty:
+        return pd.DataFrame(
+            columns=[
+                "Anno",
+                "Gen", "Feb", "Mar", "Apr",
+                "Mag", "Giu", "Lug", "Ago",
+                "Set", "Ott", "Nov", "Dic",
+                "Totale",
+            ]
+        )
     month_names = {
         1: "Gen",
         2: "Feb",

@@ -288,6 +288,7 @@ if portfolio:
         )
         
         monthly_df = build_monthly_dataframe(close)
+
         summary = build_monthly_summary(monthly_df)
         cumulative_df = build_cumulative_dataframe(close)
         highs_df = build_new_highs_by_month(close)
