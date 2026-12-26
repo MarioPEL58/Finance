@@ -140,6 +140,20 @@ table_return = "Rendimento (%)"
 table_total = "Totale"
 summary_highs_lows = "Alti e Bassi"
 
+# STATISTICHE STAGIONALITÀ MENSILE
+monthly_stats_title = "📊 Statistiche stagionalità mensile"
+monthly_stats_month = "Mese"
+monthly_stats_average = "Media"
+monthly_stats_median = "Mediana"
+monthly_stats_positive = "Mesi positivi (%)"
+monthly_stats_observations = "Osservazioni"
+monthly_stats_chart_title = "Rendimento medio per mese"
+monthly_stats_axis_return = "Rendimento medio (%)"
+monthly_best_month = "Miglior mese medio"
+monthly_worst_month = "Peggior mese medio"
+monthly_positive_month = "Mese più frequentemente positivo"
+monthly_least_positive_month = "Mese meno frequentemente positivo"
+
 # NUOVI MASSIMI
 highs_title = "Nuovi Massimi"
 highs_chart_title = "Mesi con nuovi massimi annuali"
@@ -367,6 +381,20 @@ table_year = "Year"
 table_return = "Return (%)"
 table_total = "Total"
 summary_highs_lows = "Highs and Lows"
+
+# MONTHLY SEASONALITY STATISTICS
+monthly_stats_title = "📊 Monthly seasonality statistics"
+monthly_stats_month = "Month"
+monthly_stats_average = "Average"
+monthly_stats_median = "Median"
+monthly_stats_positive = "Positive months (%)"
+monthly_stats_observations = "Observations"
+monthly_stats_chart_title = "Average return by month"
+monthly_stats_axis_return = "Average return (%)"
+monthly_best_month = "Best average month"
+monthly_worst_month = "Worst average month"
+monthly_positive_month = "Most frequently positive month"
+monthly_least_positive_month = "Least frequently positive month"
 
 # NEW HIGHS
 highs_title = "New Highs"
@@ -596,6 +624,20 @@ table_year = "Jahr"
 table_return = "Rendite (%)"
 table_total = "Gesamt"
 summary_highs_lows = "Hochs und Tiefs"
+
+# MONATLICHE SAISONALITÄTSSTATISTIK
+monthly_stats_title = "📊 Monatliche Saisonalitätsstatistik"
+monthly_stats_month = "Monat"
+monthly_stats_average = "Durchschnitt"
+monthly_stats_median = "Median"
+monthly_stats_positive = "Positive Monate (%)"
+monthly_stats_observations = "Beobachtungen"
+monthly_stats_chart_title = "Durchschnittliche Monatsrendite"
+monthly_stats_axis_return = "Durchschnittliche Rendite (%)"
+monthly_best_month = "Bester Monat im Durchschnitt"
+monthly_worst_month = "Schlechtester Monat im Durchschnitt"
+monthly_positive_month = "Monat mit der höchsten Gewinnhäufigkeit"
+monthly_least_positive_month = "Monat mit der geringsten Gewinnhäufigkeit"
 
 # NEUE HÖCHSTSTÄNDE
 highs_title = "Neue Höchststände"

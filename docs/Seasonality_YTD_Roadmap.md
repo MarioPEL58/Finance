@@ -12,7 +12,7 @@ L'applicazione deve mantenere un'interfaccia semplice, intuitiva e multilingua.
 
 | Priorità | Funzionalità | Utilità | Difficoltà | Stato |
 |---|---|---|---|---|
-| ⭐⭐⭐ | Analisi stagionalità mensile | Individuare i mesi storicamente migliori e peggiori | Bassa | ⬜ Da fare |
+| ⭐⭐⭐ | Analisi stagionalità mensile | Individuare i mesi storicamente migliori e peggiori | Bassa | ✅ Completato |
 | ⭐⭐⭐ | Drawdown storico | Misurare le perdite rispetto ai massimi precedenti | Bassa | ⬜ Da fare |
 | ⭐⭐⭐ | Rolling Returns | Analizzare rendimenti mobili a 1, 3 e 5 anni | Media | ⬜ Da fare |
 | ⭐⭐⭐ | Confronto con benchmark | Confrontare portafoglio e indice di riferimento | Media | ⬜ Da fare |
@@ -92,17 +92,25 @@ L'applicazione deve mantenere un'interfaccia semplice, intuitiva e multilingua.
 
 ### Fase 1 - Analisi della stagionalità
 
+**Stato:** ✅ Completato
+
 **Obiettivo:** approfondire il comportamento storico dei rendimenti mensili.
 
-- [ ] Calcolo rendimento medio per mese
-- [ ] Calcolo rendimento mediano per mese
-- [ ] Percentuale mesi positivi
-- [ ] Numero osservazioni per mese
-- [ ] Identificazione mese migliore
-- [ ] Identificazione mese peggiore
-- [ ] Grafico rendimenti medi mensili
+- [x] Calcolo rendimento medio per mese
+- [x] Calcolo rendimento mediano per mese
+- [x] Percentuale mesi positivi
+- [x] Numero osservazioni per mese
+- [x] Identificazione mese migliore
+- [x] Identificazione mese peggiore
+- [x] Identificazione mese più frequentemente positivo
+- [x] Identificazione mese meno frequentemente positivo
+- [x] Grafico rendimenti medi mensili
+- [x] Colori coerenti con il grafico YTD
+- [x] Visualizzazione in expander
+- [x] Traduzioni IT/EN/DE
 
-**Priorità:** Alta
+**Priorità:** Alta  
+**Risultato:** Funzionalità completata.
 
 ---
 
@@ -220,46 +228,40 @@ Durante lo sviluppo mantenere i seguenti criteri:
 
 ## 🎯 5. Prossima funzionalità
 
-### Analisi della stagionalità mensile
+### Drawdown storico
 
 **Stato:** ⬜ Da sviluppare
 
-**Obiettivo:** individuare i mesi storicamente più favorevoli e meno favorevoli.
+**Obiettivo:** analizzare le perdite storiche rispetto ai massimi precedenti.
 
 #### Indicatori previsti
 
-- Rendimento medio mensile
-- Rendimento mediano mensile
-- Percentuale mesi positivi
-- Numero osservazioni
-- Mese migliore
-- Mese peggiore
-
-#### Visualizzazione prevista
-
-- Tabella riepilogativa dei dodici mesi
-- Grafico a barre dei rendimenti medi
-- Colori differenti per rendimenti positivi e negativi
+- [ ] Maximum Drawdown
+- [ ] Drawdown corrente
+- [ ] Durata massima del drawdown
+- [ ] Tempo di recupero
+- [ ] Grafico storico dei drawdown
 
 #### Requisiti tecnici
 
-- Utilizzare i dati già prodotti da `build_monthly_dataframe()`
-- Non modificare il DataFrame originale
-- Gestire correttamente gli storici insufficienti
+- Utilizzare la serie storica `close`
+- Non modificare i prezzi originali
+- Gestire gli storici insufficienti
 - Supportare italiano, inglese e tedesco
 - Aggiungere test automatici
 
+**Priorità:** Alta
 ---
 
 ## 📝 6. Registro avanzamento
 
-| Data | Funzionalità | Stato | Note |
-|---|---|---|---|
-| Da definire | Analisi stagionalità mensile | ⬜ Da fare | Prossimo sviluppo |
-| Da definire | Drawdown storico | ⬜ Da fare | |
-| Da definire | Rolling Returns | ⬜ Da fare | |
-| Da definire | Confronto benchmark | ⬜ Da fare | |
-| Da definire | Probabilità Monte Carlo | ⬜ Da fare | |
+| Funzionalità | Stato | Note |
+|---|---|---|
+| Analisi stagionalità mensile | ✅ Completato | Tabella, grafico, 4 KPI, IT/EN/DE |
+| Drawdown storico | ⬜ Da fare | Prossimo sviluppo |
+| Rolling Returns | ⬜ Da fare | |
+| Confronto benchmark | ⬜ Da fare | |
+| Probabilità Monte Carlo | ⬜ Da fare | |
 
 ---
 

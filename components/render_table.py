@@ -1,5 +1,7 @@
 import streamlit as st
+import plotly.express as px
 from utils.i18n import t
+from config import UI_CHART_STYLE
 
 from services.seasonality import color_monthly_table
 from components.monthly_summary import render_monthly_summary
@@ -130,3 +132,170 @@ def render_monthly_heatmap(
 
     if table_view == "Mensile":
         render_monthly_summary(summary)
+
+def render_monthly_statistics(monthly_stats):
+
+    if monthly_stats is None or monthly_stats.empty:
+        return
+
+    with st.expander(
+        t("monthly_stats_title"),
+        expanded=False,
+    ):
+
+        table_df = monthly_stats.copy()
+
+        month_map = {
+            "Gen": t("jan"),
+            "Feb": t("feb"),
+            "Mar": t("mar"),
+            "Apr": t("apr"),
+            "Mag": t("may"),
+            "Giu": t("jun"),
+            "Lug": t("jul"),
+            "Ago": t("aug"),
+            "Set": t("sep"),
+            "Ott": t("oct"),
+            "Nov": t("nov"),
+            "Dic": t("dec"),
+        }
+
+        table_df["Mese"] = table_df["Mese"].replace(
+            month_map
+        )
+        # -----------------------------------
+        # KPI stagionalità mensile
+        # -----------------------------------
+
+        best_month = table_df.loc[
+            table_df["Media"].idxmax()
+        ]
+
+        worst_month = table_df.loc[
+            table_df["Media"].idxmin()
+        ]
+
+        most_positive_month = table_df.loc[
+            table_df["Positivi"].idxmax()
+        ]
+
+        least_positive_month = table_df.loc[
+            table_df["Positivi"].idxmin()
+        ]
+        c1, c2, c3, c4  = st.columns(4)
+
+        with c1:
+            st.metric(
+                t("monthly_best_month"),
+                best_month["Mese"],
+                f"{best_month['Media']:+.2f}%",
+            )
+
+        with c2:
+            st.metric(
+                t("monthly_worst_month"),
+                worst_month["Mese"],
+                f"{worst_month['Media']:+.2f}%",
+            )
+
+        with c3:
+            st.metric(
+                t("monthly_positive_month"),
+                most_positive_month["Mese"],
+                f"{most_positive_month['Positivi']:.1f}%",
+            )
+
+        with c4:
+            st.metric(
+                t("monthly_least_positive_month"),
+                least_positive_month["Mese"],
+                f"{least_positive_month['Positivi']:.1f}%",
+                delta_color="inverse",
+            )
+
+        styled_df = table_df.style.format({
+            "Media": "{:+.2f}%",
+            "Mediana": "{:+.2f}%",
+            "Positivi": "{:.1f}%",
+            "Osservazioni": "{:.0f}",
+        })
+
+        st.dataframe(
+            styled_df,
+            hide_index=True,
+            width="stretch",
+            column_config={
+                "Mese": t("monthly_stats_month"),
+                "Media": t("monthly_stats_average"),
+                "Mediana": t("monthly_stats_median"),
+                "Positivi": t("monthly_stats_positive"),
+                "Osservazioni": t("monthly_stats_observations"),
+            },
+        )
+        # -----------------------------------
+        # Grafico rendimenti medi mensili
+        # -----------------------------------
+
+        chart_df = table_df.copy()
+
+        # Colori in base al rendimento
+        chart_df["Colore"] = chart_df["Media"].apply(
+            lambda x: "positive" if x >= 0 else "negative"
+        )
+
+        fig = px.bar(
+            chart_df,
+            x="Mese",
+            y="Media",
+            color="Colore",
+            color_discrete_map={
+                "positive": UI_CHART_STYLE["color_positive"],
+                "negative": UI_CHART_STYLE["color_negative"],
+            },
+            text="Media",
+            labels={
+                "Mese": t("monthly_stats_month"),
+                "Media": t("monthly_stats_average"),
+            },
+            category_orders={
+                "Mese": [
+                    t("jan"),
+                    t("feb"),
+                    t("mar"),
+                    t("apr"),
+                    t("may"),
+                    t("jun"),
+                    t("jul"),
+                    t("aug"),
+                    t("sep"),
+                    t("oct"),
+                    t("nov"),
+                    t("dec"),
+                ]
+            },
+            title=t("monthly_stats_chart_title"),
+        )
+
+        fig.update_traces(
+            texttemplate="%{y:.2f}%",
+            textposition="outside",
+            cliponaxis=False,
+        )
+
+        fig.add_hline(
+            y=0,
+            line_color="gray",
+            line_width=1,
+        )
+
+        fig.update_layout(
+            height=450,
+            showlegend=False,
+            bargap=0.25,
+            yaxis_title=t("monthly_stats_axis_return"),
+        )
+
+        st.plotly_chart(
+            fig,
+            width="stretch",
+        )

@@ -6,7 +6,7 @@ UI_CHART_STYLE = {
     "corner_radius": 8,
     "x_padding_factor": 1.15,
     "text_font_size": 12,
-    "color_positive": "#089981",
-    "color_negative": "#F23645",
+    "color_positive": "#2ca02c",
+    "color_negative": "#d62728",
     "color_background_bar": "rgba(200,200,200,0.15)",
 }

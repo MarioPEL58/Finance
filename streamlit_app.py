@@ -17,6 +17,7 @@ from services.seasonality import (
     build_cumulative_dataframe,
     build_new_highs_by_month,
 )
+from services.monthly_statistics import build_monthly_statistics
 
 from services.bootstrap import (
     simulate_block_bootstrap
@@ -29,6 +30,7 @@ from components.kpi import render_kpi
 from components.render_table import (
     render_historical_table,
     render_monthly_heatmap,
+    render_monthly_statistics,
 )
 from components.bootstrap_chart import (
     render_bootstrap_chart,
@@ -289,6 +291,7 @@ if portfolio:
         )
         
         monthly_df = build_monthly_dataframe(close)
+        monthly_stats = build_monthly_statistics(monthly_df)
         summary = build_monthly_summary(monthly_df)
         cumulative_df = build_cumulative_dataframe(close)
         highs_df = build_new_highs_by_month(close)
@@ -355,6 +358,7 @@ if portfolio:
                 cumulative_df,
                 summary,
             )
+            render_monthly_statistics(monthly_stats)
             # -----------------------------------
             # Block Bootstrap Monte Carlo
             # -----------------------------------
