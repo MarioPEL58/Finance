@@ -117,6 +117,13 @@ kpi_positive_years = "% Anni Positivi"
 kpi_best_year = "Miglior Anno"
 kpi_worst_year = "Peggior Anno"
 
+# STORICO PARZIALE
+partial_title = "Andamento del periodo disponibile"
+partial_period = "Periodo: {start} → {end} | Osservazioni: {observations}"
+partial_return = "Rendimento del periodo"
+partial_axis_date = "Data"
+partial_axis_return = "Rendimento cumulato (%)"
+
 # YTD CHART
 ytd_chart_title = "{name} - Performance YTD fino a {month}"
 ytd_chart_average = "Media {value:.1f}%"
@@ -337,6 +344,13 @@ kpi_cagr = "CAGR"
 kpi_positive_years = "% Positive Years"
 kpi_best_year = "Best Year"
 kpi_worst_year = "Worst Year"
+
+# PARTIAL HISTORY
+partial_title = "Available period performance"
+partial_period = "Period: {start} → {end} | Observations: {observations}"
+partial_return = "Period return"
+partial_axis_date = "Date"
+partial_axis_return = "Cumulative return (%)"
 
 # YTD CHART
 ytd_chart_title = "{name} - YTD Performance through {month}"
@@ -559,6 +573,13 @@ kpi_cagr = "CAGR"
 kpi_positive_years = "% positive Jahre"
 kpi_best_year = "Bestes Jahr"
 kpi_worst_year = "Schlechtestes Jahr"
+
+# KURZE HISTORIE
+partial_title = "Wertentwicklung im verfügbaren Zeitraum"
+partial_period = "Zeitraum: {start} → {end} | Beobachtungen: {observations}"
+partial_return = "Rendite im Zeitraum"
+partial_axis_date = "Datum"
+partial_axis_return = "Kumulierte Rendite (%)"
 
 # YTD CHART
 ytd_chart_title = "{name} - YTD-Rendite bis {month}"

@@ -21,6 +21,7 @@ from services.seasonality import (
 from services.bootstrap import (
     simulate_block_bootstrap
 )
+from components.partial_performance import (render_partial_performance,)
 from components.ytd_chart import (render_ytd_chart)
 from components.highs_chart import render_highs_chart
 from components.highs_scatter import (render_highs_scatter,)
@@ -299,7 +300,7 @@ if portfolio:
                     start=f"{close.index[0]:%d/%m/%Y}",
                 )
             )
-            
+            render_partial_performance(close)
         else:
 
             # -----------------------------------
