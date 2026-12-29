@@ -13,7 +13,7 @@ L'applicazione deve mantenere un'interfaccia semplice, intuitiva e multilingua.
 | Priorità | Funzionalità | Utilità | Difficoltà | Stato |
 |---|---|---|---|---|
 | ⭐⭐⭐ | Analisi stagionalità mensile | Individuare i mesi storicamente migliori e peggiori | Bassa | ✅ Completato |
-| ⭐⭐⭐ | Drawdown storico | Misurare le perdite rispetto ai massimi precedenti | Bassa | ⬜ Da fare |
+| ⭐⭐⭐ | Drawdown storico | Misurare le perdite rispetto ai massimi precedenti | Bassa | ✅ Completato |
 | ⭐⭐⭐ | Rolling Returns | Analizzare rendimenti mobili a 1, 3 e 5 anni | Media | ⬜ Da fare |
 | ⭐⭐⭐ | Confronto con benchmark | Confrontare portafoglio e indice di riferimento | Media | ⬜ Da fare |
 | ⭐⭐⭐ | Probabilità di rendimento positivo | Stimare la frequenza degli scenari positivi nelle simulazioni | Bassa | ⬜ Da fare |
@@ -120,11 +120,23 @@ L'applicazione deve mantenere un'interfaccia semplice, intuitiva e multilingua.
 
 #### Drawdown
 
-- [ ] Grafico drawdown storico
-- [ ] Maximum Drawdown
-- [ ] Drawdown corrente
-- [ ] Durata massima drawdown
-- [ ] Tempo di recupero
+**Stato:** ✅ Completato sul branch `dev`
+
+- [x] Grafico drawdown storico
+- [x] Maximum Drawdown
+- [x] Maximum Drawdown ultimi 12 mesi
+- [x] Drawdown corrente
+- [x] Durata del drawdown corrente
+- [x] Tempo massimo di recupero
+- [x] Durata dell'ultimo recupero
+- [x] Tre marcatori sul grafico
+- [x] Tooltip e legenda IT/EN/DE
+- [x] Help metodologico IT/EN/DE
+- [x] Test automatici con pytest (10 passed)
+
+**Risultato:** Funzionalità completata e verificata in locale.
+
+**Pubblicazione:** Non ancora rilasciata su `main`.
 
 #### Volatilità
 
@@ -228,42 +240,43 @@ Durante lo sviluppo mantenere i seguenti criteri:
 
 ## 🎯 5. Prossima funzionalità
 
-### Drawdown storico
+### Rolling Returns
 
 **Stato:** ⬜ Da sviluppare
 
-**Obiettivo:** analizzare le perdite storiche rispetto ai massimi precedenti.
+**Obiettivo:** analizzare i rendimenti mobili degli strumenti e dei portafogli su differenti orizzonti temporali.
 
 #### Indicatori previsti
 
-- [ ] Maximum Drawdown
-- [ ] Drawdown corrente
-- [ ] Durata massima del drawdown
-- [ ] Tempo di recupero
-- [ ] Grafico storico dei drawdown
+- [ ] Rendimenti rolling a 1 anno
+- [ ] Rendimenti rolling a 3 anni
+- [ ] Rendimenti rolling a 5 anni
+- [ ] Rendimento minimo
+- [ ] Rendimento massimo
+- [ ] Rendimento mediano
+- [ ] Percentuale periodi positivi
+- [ ] Grafico storico dei rendimenti rolling
 
 #### Requisiti tecnici
 
 - Utilizzare la serie storica `close`
 - Non modificare i prezzi originali
+- Distinguere rendimenti cumulati e annualizzati
 - Gestire gli storici insufficienti
 - Supportare italiano, inglese e tedesco
 - Aggiungere test automatici
 
 **Priorità:** Alta
----
 
-## 📝 6. Registro avanzamento
+---
 
 | Funzionalità | Stato | Note |
 |---|---|---|
 | Analisi stagionalità mensile | ✅ Completato | Tabella, grafico, 4 KPI, IT/EN/DE |
-| Drawdown storico | ⬜ Da fare | Prossimo sviluppo |
-| Rolling Returns | ⬜ Da fare | |
+| Drawdown storico | ✅ Completato | 6 KPI, grafico, 3 marcatori, help IT/EN/DE, 10 test superati |
+| Rolling Returns | ⬜ Da fare | Prossimo sviluppo |
 | Confronto benchmark | ⬜ Da fare | |
 | Probabilità Monte Carlo | ⬜ Da fare | |
-
----
 
 ## 📌 Legenda
 
