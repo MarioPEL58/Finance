@@ -408,3 +408,122 @@ def build_new_highs_by_month(
             ],
         }
     )
+# --------------------------------------------------
+# Drawdown storico
+# --------------------------------------------------
+
+def build_drawdown_dataframe(close: pd.Series) -> pd.DataFrame:
+
+    if close is None or close.empty:
+        return pd.DataFrame()
+
+    prices = close.dropna().sort_index()
+
+    if len(prices) < 2:
+        return pd.DataFrame()
+
+    # Massimo progressivo dello storico
+    running_max = prices.cummax()
+
+    # Drawdown percentuale
+    drawdown = (
+        prices / running_max - 1
+    ) * 100
+
+    return pd.DataFrame({
+        "Drawdown": drawdown
+    })
+def build_drawdown_statistics(close, drawdown_df):
+
+    if (
+        close is None
+        or close.empty
+        or drawdown_df is None
+        or drawdown_df.empty
+    ):
+        return None
+
+    prices = close.dropna().sort_index()
+
+    if len(prices) < 2:
+        return None
+
+    dd = drawdown_df["Drawdown"]
+
+    # -----------------------------------
+    # Drawdown storico e corrente
+    # -----------------------------------
+
+    max_drawdown = dd.min()
+    current_drawdown = dd.iloc[-1]
+    max_drawdown_date = dd.idxmin()
+    current_drawdown_date = dd.index[-1]
+
+    # -----------------------------------
+    # Peggior drawdown ultimi 12 mesi
+    # -----------------------------------
+
+    last_date = dd.index[-1]
+
+    start_12m = last_date - pd.DateOffset(months=12)
+
+    dd_12m = dd.loc[dd.index >= start_12m]
+
+    max_drawdown_12m = dd_12m.min()
+    max_drawdown_12m_date = dd_12m.idxmin()
+
+    # -----------------------------------
+    # Durata e recupero
+    # -----------------------------------
+
+    running_max = prices.cummax()
+
+    max_recovery_days = 0
+    last_recovery_days = None
+    current_duration = 0
+
+    # Posizione dell'ultimo massimo raggiunto
+    peak_position = 0
+
+    # Indica se siamo in un drawdown
+    in_drawdown = False
+
+    for i in range(1, len(prices)):
+
+        if prices.iloc[i] >= running_max.iloc[i]:
+
+            if in_drawdown:
+
+                recovery_days = i - peak_position
+                last_recovery_days = recovery_days
+
+                max_recovery_days = max(
+                    max_recovery_days,
+                    recovery_days,
+                )
+
+                in_drawdown = False
+
+            peak_position = i
+
+        else:
+
+            in_drawdown = True
+
+    # Drawdown ancora aperto
+    if in_drawdown:
+        current_duration = (
+            len(prices) - 1 - peak_position
+        )
+
+    return {
+        "max_drawdown": float(max_drawdown),
+        "current_drawdown": float(current_drawdown),
+        "max_drawdown_12m": float(max_drawdown_12m),
+        "max_recovery_days": max_recovery_days,
+        "last_recovery_days": last_recovery_days,
+        "current_duration": current_duration,
+        "max_drawdown_date": max_drawdown_date,
+        "max_drawdown_12m_date": max_drawdown_12m_date,
+        "current_drawdown_date": current_drawdown_date,
+    }

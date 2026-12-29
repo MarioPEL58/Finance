@@ -16,6 +16,8 @@ from services.seasonality import (
     build_monthly_summary,
     build_cumulative_dataframe,
     build_new_highs_by_month,
+    build_drawdown_dataframe,
+    build_drawdown_statistics,
 )
 from services.monthly_statistics import build_monthly_statistics
 
@@ -32,6 +34,8 @@ from components.render_table import (
     render_monthly_heatmap,
     render_monthly_statistics,
 )
+from components.drawdown_chart import render_drawdown_chart
+
 from components.bootstrap_chart import (
     render_bootstrap_chart,
     render_bootstrap_paths,
@@ -295,6 +299,8 @@ if portfolio:
         summary = build_monthly_summary(monthly_df)
         cumulative_df = build_cumulative_dataframe(close)
         highs_df = build_new_highs_by_month(close)
+        drawdown_df = build_drawdown_dataframe(close)
+        drawdown_stats = build_drawdown_statistics(close,drawdown_df,)
 
         if results_df.empty:
             st.warning(
@@ -359,6 +365,8 @@ if portfolio:
                 summary,
             )
             render_monthly_statistics(monthly_stats)
+            render_drawdown_chart(drawdown_df,drawdown_stats,)
+
             # -----------------------------------
             # Block Bootstrap Monte Carlo
             # -----------------------------------

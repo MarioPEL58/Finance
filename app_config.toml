@@ -154,6 +154,25 @@ monthly_worst_month = "Peggior mese medio"
 monthly_positive_month = "Mese più frequentemente positivo"
 monthly_least_positive_month = "Mese meno frequentemente positivo"
 
+# DRAWDOWN
+drawdown_title = "📉 Drawdown storico"
+drawdown_max = "Maximum Drawdown"
+drawdown_current = "Drawdown corrente"
+drawdown_legend = "Drawdown"
+drawdown_chart_title = "Evoluzione del Drawdown"
+drawdown_axis_date = "Data"
+drawdown_axis_value = "Drawdown (%)"
+drawdown_12m = "Max Drawdown 12M"
+drawdown_recovery = "Recupero massimo"
+drawdown_duration = "Durata drawdown corrente"
+drawdown_days = "sedute"
+drawdown_na = "N/D"
+drawdown_last_recovery = "Durata ultimo recupero"
+drawdown_point_max = "Maximum Drawdown storico"
+drawdown_point_12m = "Maximum Drawdown ultimi 12 mesi"
+drawdown_point_current = "Drawdown corrente"
+
+
 # NUOVI MASSIMI
 highs_title = "Nuovi Massimi"
 highs_chart_title = "Mesi con nuovi massimi annuali"
@@ -205,6 +224,53 @@ boot_band_25_75 = "Percentili 25%-75%"
 boot_paths_title = "Evoluzione delle simulazioni Monte Carlo"
 boot_paths_x = "Sedute simulate"
 boot_paths_y = "Rendimento cumulato (%)"
+
+# DRAWDOWN HELP
+drawdown_help_title = "ℹ️ Come interpretare il Drawdown?"
+
+drawdown_help_text = """
+Il **Drawdown** misura la perdita percentuale rispetto al massimo storico raggiunto fino a una determinata data.
+
+Un valore pari a **0%** indica che il capitale si trova al massimo storico. Un valore negativo indica quanto il capitale è sceso rispetto a quel massimo.
+
+### Indicatori
+
+**Maximum Drawdown storico**
+
+La perdita percentuale più elevata registrata nell'intero periodo disponibile.
+
+**Maximum Drawdown 12M**
+
+Il peggior Drawdown osservato negli ultimi 12 mesi, calcolato rispetto ai massimi dell'intero storico.
+
+**Drawdown corrente**
+
+La distanza percentuale tra l'ultimo valore disponibile e il massimo storico precedente.
+
+**Durata del Drawdown corrente**
+
+Numero di sedute trascorse dall'ultimo massimo storico senza che il capitale abbia recuperato quel livello.
+
+**Recupero massimo**
+
+Il maggior numero di sedute necessario per tornare a un precedente massimo storico, considerando esclusivamente gli episodi di Drawdown conclusi.
+
+**Durata dell'ultimo recupero**
+
+Numero di sedute impiegate per completare l'ultimo episodio di Drawdown effettivamente recuperato.
+
+### Interpretazione
+
+Un Drawdown più profondo indica una maggiore perdita rispetto ai massimi precedenti.
+
+Una durata più lunga indica che il capitale è rimasto sotto il massimo storico per un periodo maggiore.
+
+Un Drawdown ancora aperto non ha un tempo di recupero definitivo.
+
+### Limiti
+
+Le statistiche descrivono esclusivamente i dati storici disponibili e non permettono di prevedere con certezza perdite o tempi di recupero futuri.
+"""
 
 # MONTE CARLO HELP
 
@@ -396,6 +462,24 @@ monthly_worst_month = "Worst average month"
 monthly_positive_month = "Most frequently positive month"
 monthly_least_positive_month = "Least frequently positive month"
 
+# DRAWDOWN
+drawdown_title = "📉 Historical Drawdown"
+drawdown_max = "Maximum Drawdown"
+drawdown_current = "Current Drawdown"
+drawdown_legend = "Drawdown"
+drawdown_chart_title = "Drawdown Evolution"
+drawdown_axis_date = "Date"
+drawdown_axis_value = "Drawdown (%)"
+drawdown_12m = "Max Drawdown 12M"
+drawdown_recovery = "Longest recovery"
+drawdown_duration = "Current drawdown duration"
+drawdown_days = "days"
+drawdown_na = "N/A"
+drawdown_last_recovery = "Last recovery duration"
+drawdown_point_max = "Historical Maximum Drawdown"
+drawdown_point_12m = "Maximum Drawdown - Last 12 Months"
+drawdown_point_current = "Current Drawdown"
+
 # NEW HIGHS
 highs_title = "New Highs"
 highs_chart_title = "Months with New Annual Highs"
@@ -447,6 +531,53 @@ boot_band_25_75 = "25th–75th percentile"
 boot_paths_title = "Evolution of Monte Carlo simulations"
 boot_paths_x = "Simulated trading days"
 boot_paths_y = "Cumulative return (%)"
+
+# DRAWDOWN HELP
+drawdown_help_title = "ℹ️ How to interpret Drawdown?"
+
+drawdown_help_text = """
+**Drawdown** measures the percentage decline from the highest value reached up to a given date.
+
+A value of **0%** indicates that the portfolio is at its historical peak. A negative value indicates how far it has declined from that peak.
+
+### Indicators
+
+**Historical Maximum Drawdown**
+
+The largest percentage decline recorded over the entire available history.
+
+**Maximum Drawdown 12M**
+
+The worst Drawdown observed during the last 12 months, measured against peaks from the full historical period.
+
+**Current Drawdown**
+
+The percentage difference between the latest available value and the previous historical peak.
+
+**Current Drawdown Duration**
+
+Number of trading sessions elapsed since the last historical peak without recovering that level.
+
+**Longest Recovery**
+
+The maximum number of trading sessions required to return to a previous historical peak, considering only completed Drawdown episodes.
+
+**Last Recovery Duration**
+
+Number of trading sessions required to complete the most recently recovered Drawdown episode.
+
+### Interpretation
+
+A deeper Drawdown indicates a larger decline from previous peaks.
+
+A longer duration indicates that the portfolio remained below its historical peak for a longer period.
+
+An ongoing Drawdown does not yet have a final recovery time.
+
+### Limitations
+
+These statistics describe historical observations only and cannot reliably predict future losses or recovery times.
+"""
 
 # MONTE CARLO HELP
 
@@ -639,6 +770,25 @@ monthly_worst_month = "Schlechtester Monat im Durchschnitt"
 monthly_positive_month = "Monat mit der höchsten Gewinnhäufigkeit"
 monthly_least_positive_month = "Monat mit der geringsten Gewinnhäufigkeit"
 
+# DRAWDOWN
+drawdown_title = "📉 Historischer Drawdown"
+drawdown_max = "Maximaler Drawdown"
+drawdown_current = "Aktueller Drawdown"
+drawdown_legend = "Drawdown"
+drawdown_chart_title = "Drawdown-Verlauf"
+drawdown_axis_date = "Datum"
+drawdown_axis_value = "Drawdown (%)"
+drawdown_12m = "Max. Drawdown 12M"
+drawdown_recovery = "Längste Erholung"
+drawdown_duration = "Aktuelle Drawdown-Dauer"
+drawdown_days = "Handelstage"
+drawdown_na = "k. A."
+drawdown_last_recovery = "Dauer der letzten Erholung"
+drawdown_point_max = "Historischer maximaler Drawdown"
+drawdown_point_12m = "Maximaler Drawdown der letzten 12 Monate"
+drawdown_point_current = "Aktueller Drawdown"
+
+
 # NEUE HÖCHSTSTÄNDE
 highs_title = "Neue Höchststände"
 highs_chart_title = "Monate mit neuen Jahreshöchstständen"
@@ -690,6 +840,53 @@ boot_band_25_75 = "25.–75. Perzentil"
 boot_paths_title = "Entwicklung der Monte-Carlo-Simulationen"
 boot_paths_x = "Simulierte Handelstage"
 boot_paths_y = "Kumulierte Rendite (%)"
+
+# DRAWDOWN HILFE
+drawdown_help_title = "ℹ️ Wie ist der Drawdown zu interpretieren?"
+
+drawdown_help_text = """
+Der **Drawdown** misst den prozentualen Rückgang gegenüber dem höchsten Wert, der bis zu einem bestimmten Zeitpunkt erreicht wurde.
+
+Ein Wert von **0 %** bedeutet, dass sich das Portfolio auf seinem bisherigen Höchststand befindet. Ein negativer Wert zeigt, wie weit es unter diesem Höchststand liegt.
+
+### Kennzahlen
+
+**Historischer maximaler Drawdown**
+
+Der größte prozentuale Rückgang innerhalb des gesamten verfügbaren historischen Zeitraums.
+
+**Maximaler Drawdown 12M**
+
+Der stärkste Drawdown innerhalb der letzten 12 Monate, gemessen an den Höchstständen der gesamten verfügbaren Historie.
+
+**Aktueller Drawdown**
+
+Der prozentuale Abstand zwischen dem letzten verfügbaren Wert und dem bisherigen historischen Höchststand.
+
+**Aktuelle Drawdown-Dauer**
+
+Anzahl der Handelstage seit dem letzten historischen Höchststand, ohne dass dieser wieder erreicht wurde.
+
+**Längste Erholung**
+
+Die höchste Anzahl an Handelstagen, die erforderlich war, um einen früheren Höchststand wieder zu erreichen. Berücksichtigt werden ausschließlich abgeschlossene Drawdown-Phasen.
+
+**Dauer der letzten Erholung**
+
+Anzahl der Handelstage, die für den Abschluss der zuletzt vollständig aufgeholten Drawdown-Phase benötigt wurden.
+
+### Interpretation
+
+Ein stärkerer Drawdown bedeutet einen größeren Rückgang gegenüber früheren Höchstständen.
+
+Eine längere Dauer bedeutet, dass das Portfolio über einen längeren Zeitraum unter seinem bisherigen Höchststand lag.
+
+Für einen noch nicht abgeschlossenen Drawdown kann keine endgültige Erholungsdauer angegeben werden.
+
+### Einschränkungen
+
+Diese Kennzahlen beschreiben ausschließlich historische Daten und erlauben keine sicheren Vorhersagen über zukünftige Verluste oder Erholungszeiten.
+"""
 
 # MONTE CARLO HELP
 mc_help_title = "ℹ️ Wie funktioniert die Simulation?"
