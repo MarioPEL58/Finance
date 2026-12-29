@@ -14,7 +14,7 @@ L'applicazione deve mantenere un'interfaccia semplice, intuitiva e multilingua.
 |---|---|---|---|---|
 | ⭐⭐⭐ | Analisi stagionalità mensile | Individuare i mesi storicamente migliori e peggiori | Bassa | ✅ Completato |
 | ⭐⭐⭐ | Drawdown storico | Misurare le perdite rispetto ai massimi precedenti | Bassa | ✅ Completato |
-| ⭐⭐⭐ | Rolling Returns | Analizzare rendimenti mobili a 1, 3 e 5 anni | Media | ⬜ Da fare |
+| ⭐⭐⭐ | Rolling Returns | Analizzare rendimenti mobili con orizzonti personalizzabili da 1 a 20 anni | Media | ✅ Completato |
 | ⭐⭐⭐ | Confronto con benchmark | Confrontare portafoglio e indice di riferimento | Media | ⬜ Da fare |
 | ⭐⭐⭐ | Probabilità di rendimento positivo | Stimare la frequenza degli scenari positivi nelle simulazioni | Bassa | ⬜ Da fare |
 | ⭐⭐ | Volatilità storica | Misurare la variabilità dei rendimenti | Bassa | ⬜ Da fare |
@@ -77,14 +77,17 @@ L'applicazione deve mantenere un'interfaccia semplice, intuitiva e multilingua.
 - [x] Gestione degli strumenti con storico breve
 - [x] Visualizzazione dei rendimenti parziali
 
+
 ### Qualità del software
 
 - [x] Separazione tra `services/` e `components/`
 - [x] Configurazione TOML
 - [x] Introduzione di pytest
 - [x] Test automatici della configurazione
-- [ ] Ampliamento dei test automatici
-- [ ] Test automatici dei calcoli finanziari
+- [x] Test automatici del Drawdown storico (10 passed)
+- [x] Test automatici dei Rolling Returns (23 passed)
+- [x] Test di compatibilità con quotazioni settimanali
+- [x] Test della tolleranza temporale
 
 ---
 
@@ -144,17 +147,54 @@ L'applicazione deve mantenere un'interfaccia semplice, intuitiva e multilingua.
 - [ ] Volatilità rolling
 - [ ] Confronto rischio/rendimento
 
+
 #### Rolling Returns
 
-- [ ] Rendimenti rolling a 1 anno
-- [ ] Rendimenti rolling a 3 anni
-- [ ] Rendimenti rolling a 5 anni
-- [ ] Rendimento rolling minimo
-- [ ] Rendimento rolling massimo
-- [ ] Rendimento rolling mediano
-- [ ] Percentuale periodi positivi
+**Stato:** ✅ Completato sul branch `dev`
 
-**Priorità:** Alta
+**Obiettivo:** analizzare i rendimenti storici su periodi mobili con orizzonti temporali personalizzabili.
+
+### Funzionalità implementate
+
+- [x] Selezione dell'orizzonte da 1 a 20 anni
+- [x] Calcolo basato sugli anni di calendario
+- [x] Supporto alle quotazioni giornaliere e settimanali
+- [x] Ricerca della quotazione iniziale precedente o coincidente
+- [x] Tolleranza massima di 10 giorni di calendario
+- [x] Rendimento cumulato
+- [x] Rendimento annualizzato sulla durata effettiva
+- [x] Rendimento medio
+- [x] Rendimento mediano
+- [x] Rendimento minimo
+- [x] Rendimento massimo
+- [x] Percentuale dei periodi mobili positivi
+- [x] Numero di periodi mobili analizzati
+- [x] Grafico storico dei Rolling Returns
+- [x] Gestione degli storici insufficienti
+- [x] Interfaccia multilingua IT/EN/DE
+- [x] Help metodologico
+- [x] Test automatici pytest (23 passed)
+
+### Metodologia
+
+I rendimenti vengono calcolati utilizzando periodi mobili
+basati sugli anni di calendario.
+
+La funzione utilizza l'ultima quotazione disponibile
+precedente o coincidente con la data iniziale teorica,
+con una tolleranza massima di 10 giorni.
+
+Non vengono interpolati prezzi intermedi.
+
+I rendimenti annualizzati utilizzano la durata effettiva
+del periodo analizzato.
+
+Le finestre mobili possono sovrapporsi e non rappresentano
+osservazioni statisticamente indipendenti.
+
+**Risultato:** Funzionalità completata e verificata in locale.
+
+**Pubblicazione:** Non ancora rilasciata su `main`.
 
 ---
 
@@ -240,41 +280,57 @@ Durante lo sviluppo mantenere i seguenti criteri:
 
 ## 🎯 5. Prossima funzionalità
 
-### Rolling Returns
+### Confronto con benchmark
 
 **Stato:** ⬜ Da sviluppare
 
-**Obiettivo:** analizzare i rendimenti mobili degli strumenti e dei portafogli su differenti orizzonti temporali.
+**Obiettivo:** confrontare le performance storiche di uno strumento o portafoglio con un benchmark di riferimento, utilizzando lo stesso periodo temporale e la stessa valuta.
 
-#### Indicatori previsti
+#### Funzionalità previste
 
-- [ ] Rendimenti rolling a 1 anno
-- [ ] Rendimenti rolling a 3 anni
-- [ ] Rendimenti rolling a 5 anni
-- [ ] Rendimento minimo
-- [ ] Rendimento massimo
-- [ ] Rendimento mediano
-- [ ] Percentuale periodi positivi
-- [ ] Grafico storico dei rendimenti rolling
+- [ ] Selezione del benchmark tramite ticker Yahoo Finance
+- [ ] Download dello storico del benchmark
+- [ ] Conversione nella valuta selezionata (EUR/USD)
+- [ ] Allineamento delle date tra portafoglio e benchmark
+- [ ] Normalizzazione dei valori iniziali
+- [ ] Grafico comparativo dei rendimenti cumulati
+- [ ] Confronto dei rendimenti annualizzati (CAGR)
+- [ ] Confronto della volatilità annualizzata
+- [ ] Confronto del Maximum Drawdown
+- [ ] Calcolo della correlazione
+- [ ] Calcolo della sovraperformance rispetto al benchmark
+
+#### Visualizzazione prevista
+
+- [ ] Expander dedicato al confronto
+- [ ] Selettore del benchmark
+- [ ] Grafico con due curve normalizzate
+- [ ] Tabella comparativa dei KPI
+- [ ] Indicazione del periodo storico comune
+- [ ] Help metodologico IT/EN/DE
 
 #### Requisiti tecnici
 
-- Utilizzare la serie storica `close`
+- Riutilizzare la serie `close` del portafoglio
+- Utilizzare i servizi Yahoo Finance e di conversione valutaria esistenti
+- Confrontare i dati sullo stesso periodo temporale
+- Gestire benchmark con storico insufficiente
 - Non modificare i prezzi originali
-- Distinguere rendimenti cumulati e annualizzati
-- Gestire gli storici insufficienti
+- Separare calcoli e visualizzazione
 - Supportare italiano, inglese e tedesco
-- Aggiungere test automatici
+- Aggiungere test automatici con pytest
 
 **Priorità:** Alta
+
+**Branch di sviluppo:** `dev`
 
 ---
 
 | Funzionalità | Stato | Note |
 |---|---|---|
 | Analisi stagionalità mensile | ✅ Completato | Tabella, grafico, 4 KPI, IT/EN/DE |
-| Drawdown storico | ✅ Completato | 6 KPI, grafico, 3 marcatori, help IT/EN/DE, 10 test superati |
-| Rolling Returns | ⬜ Da fare | Prossimo sviluppo |
+| Drawdown storico | ✅ Completato | 6 KPI, grafico, 3 marcatori, help IT/EN/DE, 10 test |
+| Rolling Returns | ✅ Completato | Orizzonti 1-20 anni, 6 KPI, grafico, help IT/EN/DE, 23 test |
 | Confronto benchmark | ⬜ Da fare | |
 | Probabilità Monte Carlo | ⬜ Da fare | |
 

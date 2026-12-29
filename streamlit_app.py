@@ -35,6 +35,7 @@ from components.render_table import (
     render_monthly_statistics,
 )
 from components.drawdown_chart import render_drawdown_chart
+from components.rolling_returns import (render_rolling_returns,)
 
 from components.bootstrap_chart import (
     render_bootstrap_chart,
@@ -262,7 +263,8 @@ if portfolio:
         
         portfolio_df = pd.concat(
             weighted_series,
-            axis=1
+            axis=1,
+            sort=True,
         )
 
         # Conserva l'ultimo prezzo noto
@@ -366,6 +368,7 @@ if portfolio:
             )
             render_monthly_statistics(monthly_stats)
             render_drawdown_chart(drawdown_df,drawdown_stats,)
+            render_rolling_returns(close)
 
             # -----------------------------------
             # Block Bootstrap Monte Carlo

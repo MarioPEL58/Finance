@@ -1,4 +1,5 @@
 import pandas as pd
+import numpy as np
 
 def build_ytd_dataframe(
     close: pd.Series,
@@ -527,3 +528,170 @@ def build_drawdown_statistics(close, drawdown_df):
         "max_drawdown_12m_date": max_drawdown_12m_date,
         "current_drawdown_date": current_drawdown_date,
     }
+# --------------------------------------------------
+# Rolling Returns - Calendar Based
+# --------------------------------------------------
+
+def build_rolling_returns(
+    close: pd.Series,
+    years: int = 3,
+    annualized: bool = True,
+    tolerance_days: int = 10,
+) -> pd.Series:
+
+    # -----------------------------------
+    # Validazione parametri
+    # -----------------------------------
+
+    if isinstance(years, bool) or not isinstance(years, int):
+        raise ValueError("years deve essere un numero intero.")
+
+    if not 1 <= years <= 20:
+        raise ValueError("years deve essere compreso tra 1 e 20.")
+
+    if not isinstance(annualized, bool):
+        raise ValueError("annualized deve essere True o False.")
+
+    if (
+        isinstance(tolerance_days, bool)
+        or not isinstance(tolerance_days, int)
+        or tolerance_days < 0
+    ):
+        raise ValueError(
+            "tolerance_days deve essere un intero non negativo."
+        )
+
+    # -----------------------------------
+    # Preparazione prezzi
+    # -----------------------------------
+
+    if close is None or close.empty:
+        return pd.Series(
+            dtype=float,
+            name="RollingReturn",
+        )
+
+    prices = pd.to_numeric(
+        close,
+        errors="coerce",
+    ).dropna().sort_index()
+
+    if prices.empty:
+        return pd.Series(
+            dtype=float,
+            name="RollingReturn",
+        )
+
+    if not isinstance(prices.index, pd.DatetimeIndex):
+        raise ValueError(
+            "La serie deve avere un DatetimeIndex."
+        )
+
+    if prices.index.has_duplicates:
+        raise ValueError(
+            "La serie contiene date duplicate."
+        )
+
+    if not np.isfinite(prices.to_numpy()).all():
+        raise ValueError(
+            "La serie contiene prezzi non finiti."
+        )
+
+    if (prices <= 0).any():
+        raise ValueError(
+            "I prezzi devono essere maggiori di zero."
+        )
+
+    # -----------------------------------
+    # Calcolo finestre temporali
+    # -----------------------------------
+
+    records = []
+
+    for end_date, end_price in prices.items():
+
+        # Data iniziale teorica
+        target_date = end_date - pd.DateOffset(
+            years=years
+        )
+
+        # Cerca l'ultima quotazione disponibile
+        # precedente o coincidente con target_date
+        start_position = prices.index.searchsorted(
+            target_date,
+            side="right",
+        ) - 1
+
+        if start_position < 0:
+            continue
+
+        start_date = prices.index[start_position]
+
+        # Scostamento dalla data teorica
+        gap_days = (
+            target_date - start_date
+        ).days
+
+        if gap_days > tolerance_days:
+            continue
+
+        start_price = prices.iloc[start_position]
+
+        # -----------------------------------
+        # Rendimento cumulato
+        # -----------------------------------
+
+        cumulative_return = (
+            end_price / start_price - 1
+        )
+
+        # -----------------------------------
+        # Annualizzazione
+        # -----------------------------------
+
+        if annualized:
+
+            actual_years = (
+                end_date - start_date
+            ).total_seconds() / (365.25 * 86400)
+
+            if actual_years <= 0:
+                continue
+
+            rolling_return = (
+                (end_price / start_price)
+                ** (1 / actual_years)
+                - 1
+            )
+
+        else:
+
+            rolling_return = cumulative_return
+
+        records.append(
+            (
+                end_date,
+                rolling_return * 100,
+            )
+        )
+
+    # -----------------------------------
+    # Costruzione serie finale
+    # -----------------------------------
+
+    if not records:
+        return pd.Series(
+            dtype=float,
+            name="RollingReturn",
+        )
+
+    result = pd.Series(
+        data=[value for _, value in records],
+        index=pd.DatetimeIndex(
+            [date for date, _ in records]
+        ),
+        name="RollingReturn",
+        dtype=float,
+    )
+
+    return result
