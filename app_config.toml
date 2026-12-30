@@ -195,6 +195,43 @@ rolling_axis_date = "Data"
 rolling_axis_return = "Rendimento (%)"
 
 rolling_summary = "Orizzonte selezionato: {years} anni | Finestre analizzate: {windows}"
+rolling_calculate = "Calcola Rolling Returns"
+rolling_calculating = "Calcolo dei rendimenti mobili in corso..."
+
+# BENCHMARK COMPARISON
+benchmark_title = "📊 Confronto con benchmark"
+benchmark_ticker = "Ticker benchmark"
+benchmark_ticker_help = "Inserisci un ticker Yahoo Finance da utilizzare come benchmark."
+benchmark_enter_ticker = "Inserisci un ticker per avviare il confronto."
+benchmark_downloading = "Download dati benchmark..."
+benchmark_download_error = "Errore durante il download del benchmark: {error}"
+benchmark_no_common_history = "Nessuno storico comune disponibile."
+benchmark_insufficient_history = "Storico insufficiente per il confronto."
+
+benchmark_common_period = "Periodo comune: {start} → {end} | Osservazioni: {observations}"
+
+benchmark_portfolio_return = "Rendimento portafoglio"
+benchmark_reference_return = "Rendimento benchmark"
+benchmark_outperformance = "Sovraperformance"
+benchmark_portfolio_cagr = "CAGR portafoglio"
+benchmark_reference_cagr = "CAGR benchmark"
+
+benchmark_portfolio = "Portafoglio"
+benchmark_chart_title = "Confronto andamento normalizzato"
+benchmark_axis_date = "Data"
+benchmark_axis_value = "Valore normalizzato (base 100)"
+
+# BENCHMARK RISK
+benchmark_risk_title = "Indicatori di rischio"
+benchmark_portfolio_mdd = "Maximum Drawdown portafoglio"
+benchmark_reference_mdd = "Maximum Drawdown benchmark"
+benchmark_correlation = "Correlazione"
+benchmark_risk_unavailable = "Dati insufficienti per calcolare gli indicatori di rischio."
+
+benchmark_period = "Periodo di confronto"
+benchmark_period_unavailable = "Periodo non disponibile per lo storico selezionato."
+benchmark_portfolio_volatility = "Volatilità annualizzata portafoglio"
+benchmark_reference_volatility = "Volatilità annualizzata benchmark"
 
 # NUOVI MASSIMI
 highs_title = "Nuovi Massimi"
@@ -580,6 +617,42 @@ rolling_axis_date = "Date"
 rolling_axis_return = "Return (%)"
 
 rolling_summary = "Selected horizon: {years} years | Windows analyzed: {windows}"
+rolling_calculate = "Calculate Rolling Returns"
+rolling_calculating = "Calculating rolling returns..."
+
+# BENCHMARK COMPARISON
+benchmark_title = "📊 Benchmark comparison"
+benchmark_ticker = "Benchmark ticker"
+benchmark_ticker_help = "Enter a Yahoo Finance ticker to use as a benchmark."
+benchmark_enter_ticker = "Enter a ticker to start the comparison."
+benchmark_downloading = "Downloading benchmark data..."
+benchmark_download_error = "Error downloading benchmark: {error}"
+benchmark_no_common_history = "No common historical data available."
+benchmark_insufficient_history = "Insufficient history for comparison."
+
+benchmark_common_period = "Common period: {start} → {end} | Observations: {observations}"
+
+benchmark_portfolio_return = "Portfolio return"
+benchmark_reference_return = "Benchmark return"
+benchmark_outperformance = "Outperformance"
+benchmark_portfolio_cagr = "Portfolio CAGR"
+benchmark_reference_cagr = "Benchmark CAGR"
+
+benchmark_portfolio = "Portfolio"
+benchmark_chart_title = "Normalized performance comparison"
+benchmark_axis_date = "Date"
+benchmark_axis_value = "Normalized value (base 100)"
+# BENCHMARK RISK
+benchmark_risk_title = "Risk indicators"
+benchmark_portfolio_mdd = "Portfolio Maximum Drawdown"
+benchmark_reference_mdd = "Benchmark Maximum Drawdown"
+benchmark_correlation = "Correlation"
+benchmark_risk_unavailable = "Insufficient data to calculate risk indicators."
+
+benchmark_period = "Comparison period"
+benchmark_period_unavailable = "Period unavailable for the selected history."
+benchmark_portfolio_volatility = "Portfolio annualized volatility"
+benchmark_reference_volatility = "Benchmark annualized volatility"
 
 # NEW HIGHS
 highs_title = "New Highs"
@@ -966,6 +1039,42 @@ rolling_axis_date = "Datum"
 rolling_axis_return = "Rendite (%)"
 
 rolling_summary = "Gewählter Horizont: {years} Jahre | Analysierte Zeitfenster: {windows}"
+rolling_calculate = "Rollierende Renditen berechnen"
+rolling_calculating = "Rollierende Renditen werden berechnet..."
+
+# BENCHMARK-VERGLEICH
+benchmark_title = "📊 Benchmark-Vergleich"
+benchmark_ticker = "Benchmark-Ticker"
+benchmark_ticker_help = "Gib einen Yahoo-Finance-Ticker als Benchmark ein."
+benchmark_enter_ticker = "Bitte einen Ticker eingeben, um den Vergleich zu starten."
+benchmark_downloading = "Benchmark-Daten werden heruntergeladen..."
+benchmark_download_error = "Fehler beim Herunterladen der Benchmark-Daten: {error}"
+benchmark_no_common_history = "Keine gemeinsamen historischen Daten verfügbar."
+benchmark_insufficient_history = "Nicht genügend historische Daten für den Vergleich."
+
+benchmark_common_period = "Gemeinsamer Zeitraum: {start} → {end} | Beobachtungen: {observations}"
+
+benchmark_portfolio_return = "Portfoliorendite"
+benchmark_reference_return = "Benchmark-Rendite"
+benchmark_outperformance = "Überrendite"
+benchmark_portfolio_cagr = "Portfolio-CAGR"
+benchmark_reference_cagr = "Benchmark-CAGR"
+
+benchmark_portfolio = "Portfolio"
+benchmark_chart_title = "Vergleich der normalisierten Wertentwicklung"
+benchmark_axis_date = "Datum"
+benchmark_axis_value = "Normalisierter Wert (Basis 100)"
+# BENCHMARK-RISIKO
+benchmark_risk_title = "Risikokennzahlen"
+benchmark_portfolio_mdd = "Maximaler Drawdown des Portfolios"
+benchmark_reference_mdd = "Maximaler Drawdown der Benchmark"
+benchmark_correlation = "Korrelation"
+benchmark_risk_unavailable = "Nicht genügend Daten zur Berechnung der Risikokennzahlen."
+
+benchmark_period = "Vergleichszeitraum"
+benchmark_period_unavailable = "Zeitraum für die verfügbaren historischen Daten nicht verfügbar."
+benchmark_portfolio_volatility = "Annualisierte Portfoliovolatilität"
+benchmark_reference_volatility = "Annualisierte Benchmark-Volatilität"
 
 # NEUE HÖCHSTSTÄNDE
 highs_title = "Neue Höchststände"

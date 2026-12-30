@@ -36,6 +36,7 @@ from components.render_table import (
 )
 from components.drawdown_chart import render_drawdown_chart
 from components.rolling_returns import (render_rolling_returns,)
+from components.benchmark_comparison import (render_benchmark_comparison,)
 
 from components.bootstrap_chart import (
     render_bootstrap_chart,
@@ -54,6 +55,8 @@ from utils.i18n import (
     init_language,
     t,
 )
+from utils.style import applica_stile_stampa
+
 # -----------------------------------
 # Configurazione
 # -----------------------------------
@@ -69,6 +72,10 @@ st.set_page_config(
     page_icon=env_cfg["icon"],
     layout="wide",
 )
+
+# CSS dedicato alla stampa
+applica_stile_stampa()
+
 col_title, col_lang = st.columns(
     [5, 1],
     vertical_alignment="center",
@@ -369,6 +376,11 @@ if portfolio:
             render_monthly_statistics(monthly_stats)
             render_drawdown_chart(drawdown_df,drawdown_stats,)
             render_rolling_returns(close)
+            render_benchmark_comparison(
+                portfolio_close=close,
+                base_currency=base_currency,
+                portfolio=portfolio,
+            )
 
             # -----------------------------------
             # Block Bootstrap Monte Carlo

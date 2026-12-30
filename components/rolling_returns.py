@@ -23,6 +23,23 @@ def save_rolling_return_type():
 
 
 # --------------------------------------------------
+# Cache Rolling Returns
+# --------------------------------------------------
+
+@st.cache_data(show_spinner=False)
+def cached_rolling_returns(
+    prices,
+    years,
+    annualized,
+):
+    return build_rolling_returns(
+        prices,
+        years=years,
+        annualized=annualized,
+    )
+
+
+# --------------------------------------------------
 # Rolling Returns
 # --------------------------------------------------
 
@@ -39,6 +56,9 @@ def render_rolling_returns(close):
     if len(prices) < 2:
         return
 
+    if not isinstance(prices.index, pd.DatetimeIndex):
+        return
+
     with st.expander(
         t("rolling_title"),
         expanded=False,
@@ -48,25 +68,22 @@ def render_rolling_returns(close):
         # Orizzonti disponibili
         # -----------------------------------
 
-        available_years = []
+        first_date = prices.index[0]
+        last_date = prices.index[-1]
 
-        for years in range(1, 21):
-
-            result = build_rolling_returns(
-                prices,
-                years=years,
-                annualized=False,
-            )
-
-            if not result.empty:
-                available_years.append(years)
+        # Controllo rapido basato sulle date.
+        # Non esegue i Rolling Returns.
+        available_years = [
+            y
+            for y in range(1, 21)
+            if last_date - pd.DateOffset(years=y) >= first_date
+        ]
 
         if not available_years:
 
             st.warning(
                 t("rolling_insufficient_history")
             )
-
             return
 
         max_years = max(available_years)
@@ -82,26 +99,24 @@ def render_rolling_returns(close):
         # Stato persistente
         # -----------------------------------
 
-        if "rolling_years_saved" not in st.session_state:
+        if (
+            st.session_state.get("rolling_years_saved")
+            not in available_years
+        ):
             st.session_state["rolling_years_saved"] = min(
                 3,
                 max_years,
             )
 
         if (
-            st.session_state["rolling_years_saved"]
-            not in available_years
+            st.session_state.get("rolling_return_type_saved")
+            not in ("cumulative", "annualized")
         ):
-            st.session_state["rolling_years_saved"] = (
-                available_years[0]
-            )
-
-        if "rolling_return_type_saved" not in st.session_state:
             st.session_state["rolling_return_type_saved"] = (
                 "annualized"
             )
 
-        # Ripristino prima della creazione dei widget
+        # Ripristino widget
         st.session_state["rolling_years_widget"] = (
             st.session_state["rolling_years_saved"]
         )
@@ -143,21 +158,79 @@ def render_rolling_returns(close):
         annualized = return_type == "annualized"
 
         # -----------------------------------
-        # Calcolo Rolling Returns
+        # Identificazione dati e parametri
         # -----------------------------------
 
-        rolling = build_rolling_returns(
-            prices,
-            years=years,
-            annualized=annualized,
+        # La firma cambia quando cambiano
+        # i dati o i parametri selezionati.
+
+        prices_hash = int(
+            pd.util.hash_pandas_object(
+                prices,
+                index=True,
+            ).sum()
         )
+
+        rolling_signature = (
+            prices_hash,
+            len(prices),
+            int(years),
+            bool(annualized),
+        )
+
+        # -----------------------------------
+        # Pulsante Calcola
+        # -----------------------------------
+
+        if st.button(
+            t("rolling_calculate"),
+            type="primary",
+            key="rolling_calculate_button",
+        ):
+
+            with st.spinner(
+                t("rolling_calculating")
+            ):
+
+                rolling = cached_rolling_returns(
+                    prices,
+                    years=int(years),
+                    annualized=annualized,
+                )
+
+            # Salva i risultati nella sessione
+            st.session_state["rolling_result"] = {
+                "signature": rolling_signature,
+                "rolling": rolling,
+            }
+
+        # -----------------------------------
+        # Recupero risultati precedenti
+        # -----------------------------------
+
+        rolling_result = st.session_state.get(
+            "rolling_result"
+        )
+
+        if rolling_result is None:
+            return
+
+        # Se cambiano dati o parametri,
+        # non mostrare risultati precedenti.
+
+        if (
+            rolling_result["signature"]
+            != rolling_signature
+        ):
+            return
+
+        rolling = rolling_result["rolling"]
 
         if rolling.empty:
 
             st.warning(
                 t("rolling_insufficient_history")
             )
-
             return
 
         # -----------------------------------
@@ -236,7 +309,7 @@ def render_rolling_returns(close):
                 ),
                 hovertemplate=(
                     "%{x|%d/%m/%Y}<br>"
-                    "%{y:+.2f}%"
+                    "%{y:.2f}%"
                     "<extra></extra>"
                 ),
             )
@@ -257,7 +330,7 @@ def render_rolling_returns(close):
             yaxis_title=t("rolling_axis_return"),
             height=450,
             showlegend=False,
-            hovermode="x unified",
+            hovermode="x",
         )
 
         st.plotly_chart(
@@ -276,14 +349,16 @@ def render_rolling_returns(close):
                 windows=n_windows,
             )
         )
+
         # -----------------------------------
-        # Help metodologico Rolling Returns
+        # Help metodologico
         # -----------------------------------
 
         with st.expander(
             t("rolling_help_title"),
             expanded=False,
         ):
+
             st.markdown(
                 t("rolling_help_text")
             )
