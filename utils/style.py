@@ -54,6 +54,62 @@ def applica_stile_stampa():
             [data-testid="stSidebar"], header, footer, .stDeployButton, [data-testid="stDecoration"] {
                 display: none !important;
             }
+            /* Pulsanti leggibili durante la stampa */
+            [data-testid="stBaseButton-primary"],
+            [data-testid="stBaseButton-secondary"],
+            .stButton button,
+            .stDownloadButton button {
+                background: #f1f3f5 !important;
+                background-color: #f1f3f5 !important;
+                color: #111111 !important;
+                border: 1px solid #adb5bd !important;
+            }
+
+            /* Testi interni dei pulsanti */
+            .stButton button *,
+            .stDownloadButton button * {
+                color: #111111 !important;
+                -webkit-text-fill-color: #111111 !important;
+            }
+            /* Mese selezionato: evidenziato in stampa */
+            .stButton button[kind="primary"],
+            [data-testid="stBaseButton-primary"] {
+                background-color: #b7e4c7 !important;
+                background: #b7e4c7 !important;
+                color: #14532d !important;
+                border: 2px solid #16803c !important;
+
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* Testo del mese selezionato */
+            .stButton button[kind="primary"] *,
+            [data-testid="stBaseButton-primary"] * {
+                color: #14532d !important;
+                -webkit-text-fill-color: #14532d !important;
+            }
+            /* -----------------------------------
+            Expander: intestazioni chiare in stampa
+            ----------------------------------- */
+
+            [data-testid="stExpander"] details summary {
+                background-color: #e9ecef !important;
+                background: #e9ecef !important;
+                color: #111111 !important;
+                border: 1px solid #adb5bd !important;
+
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            /* Testo e icone dell'intestazione */
+            [data-testid="stExpander"] details summary *,
+            [data-testid="stExpander"] details summary svg {
+                color: #111111 !important;
+                fill: #111111 !important;
+                -webkit-text-fill-color: #111111 !important;
+            }
         }
         </style>
         """,

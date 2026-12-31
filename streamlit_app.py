@@ -18,13 +18,12 @@ from services.monthly_statistics import build_monthly_statistics
 from services.bootstrap import (
     simulate_block_bootstrap
 )
+from components.analysis_controls import (render_analysis_controls,)
+
 from components.ytd_analysis import render_ytd_analysis
-from components.highs_chart import render_highs_chart
-from components.highs_scatter import (render_highs_scatter,)
-from components.render_table import (
-    render_monthly_heatmap,
-    render_monthly_statistics,
-)
+from components.monthly_analysis import render_monthly_analysis
+from components.annual_highs_analysis import (render_annual_highs_analysis,)
+
 from components.drawdown_chart import render_drawdown_chart
 from components.rolling_returns import (render_rolling_returns,)
 from components.benchmark_comparison import (render_benchmark_comparison,)
@@ -176,6 +175,7 @@ if portfolio:
         )
     )
 
+    render_analysis_controls()
     
     monthly_df = build_monthly_dataframe(close)
     monthly_stats = build_monthly_statistics(monthly_df)
@@ -193,15 +193,18 @@ if portfolio:
     # -----------------------------------
     # grafico nuovi massimi
     # -----------------------------------
-    render_highs_chart(highs_df)
-    render_highs_scatter(close)
-
-    render_monthly_heatmap(
-        monthly_df,
-        cumulative_df,
-        summary,
+    render_annual_highs_analysis(
+        highs_df=highs_df,
+        close=close,
     )
-    render_monthly_statistics(monthly_stats)
+
+    render_monthly_analysis(
+        monthly_df=monthly_df,
+        cumulative_df=cumulative_df,
+        summary=summary,
+        monthly_stats=monthly_stats,
+    )
+
     render_drawdown_chart(drawdown_df,drawdown_stats,)
     render_rolling_returns(close)
     render_benchmark_comparison(

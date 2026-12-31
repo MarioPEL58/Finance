@@ -62,6 +62,8 @@ def render_rolling_returns(close):
     with st.expander(
         t("rolling_title"),
         expanded=False,
+        key="exp_rolling",
+        on_change="rerun",
     ):
 
         # -----------------------------------

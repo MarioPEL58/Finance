@@ -22,6 +22,8 @@ def render_drawdown_chart(drawdown_df, stats):
     with st.expander(
         t("drawdown_title"),
         expanded=False,
+        key="exp_drawdown",
+        on_change="rerun",
     ):
 
         # -----------------------------------

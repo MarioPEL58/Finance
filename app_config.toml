@@ -108,6 +108,9 @@ builder_total_weight = "Peso totale"
 builder_weight_error = "La somma dei pesi deve essere 100%."
 builder_resolve_isin = "Risolvi gli ISIN prima di applicare il portafoglio."
 
+expand_all = "📂 Espandi tutto"
+collapse_all = "📁 Comprimi tutto"
+
 builder_apply = "Applica portafoglio"
 # KPI
 kpi_average = "Media"
@@ -142,6 +145,7 @@ table_total = "Totale"
 summary_highs_lows = "Alti e Bassi"
 
 # STATISTICHE STAGIONALITÀ MENSILE
+monthly_analysis_title = "📅 Analisi rendimenti mensili"
 monthly_stats_title = "📊 Statistiche stagionalità mensile"
 monthly_stats_month = "Mese"
 monthly_stats_average = "Media"
@@ -154,6 +158,9 @@ monthly_best_month = "Miglior mese medio"
 monthly_worst_month = "Peggior mese medio"
 monthly_positive_month = "Mese più frequentemente positivo"
 monthly_least_positive_month = "Mese meno frequentemente positivo"
+
+#Annual
+annual_highs_analysis_title = "📈 Analisi nuovi massimi annuali"
 
 # DRAWDOWN
 drawdown_title = "📉 Drawdown storico"
@@ -532,6 +539,9 @@ builder_resolve_isin = "Resolve all ISINs before applying the portfolio."
 
 builder_apply = "Apply portfolio"
 
+expand_all = "📂 Expand all"
+collapse_all = "📁 Collapse all"
+
 # KPI
 kpi_average = "Average"
 kpi_median = "Median"
@@ -565,6 +575,7 @@ table_total = "Total"
 summary_highs_lows = "Highs and Lows"
 
 # MONTHLY SEASONALITY STATISTICS
+monthly_analysis_title = "📅 Monthly returns analysis"
 monthly_stats_title = "📊 Monthly seasonality statistics"
 monthly_stats_month = "Month"
 monthly_stats_average = "Average"
@@ -577,6 +588,8 @@ monthly_best_month = "Best average month"
 monthly_worst_month = "Worst average month"
 monthly_positive_month = "Most frequently positive month"
 monthly_least_positive_month = "Least frequently positive month"
+
+annual_highs_analysis_title = "📈 Analisi nuovi massimi annuali"
 
 # DRAWDOWN
 drawdown_title = "📉 Historical Drawdown"
@@ -955,6 +968,9 @@ builder_resolve_isin = "Bitte alle ISINs auflösen, bevor das Portfolio übernom
 
 builder_apply = "Portfolio übernehmen"
 
+expand_all = "📂 Alle aufklappen"
+collapse_all = "📁 Alle zuklappen"
+
 # KPI
 kpi_average = "Durchschnitt"
 kpi_median = "Median"
@@ -988,6 +1004,7 @@ table_total = "Gesamt"
 summary_highs_lows = "Hochs und Tiefs"
 
 # MONATLICHE SAISONALITÄTSSTATISTIK
+monthly_analysis_title = "📅 Analyse der Monatsrenditen"
 monthly_stats_title = "📊 Monatliche Saisonalitätsstatistik"
 monthly_stats_month = "Monat"
 monthly_stats_average = "Durchschnitt"
@@ -1000,6 +1017,8 @@ monthly_best_month = "Bester Monat im Durchschnitt"
 monthly_worst_month = "Schlechtester Monat im Durchschnitt"
 monthly_positive_month = "Monat mit der höchsten Gewinnhäufigkeit"
 monthly_least_positive_month = "Monat mit der geringsten Gewinnhäufigkeit"
+
+annual_highs_analysis_title = "📈 Analyse neuer Jahreshöchststände"
 
 # DRAWDOWN
 drawdown_title = "📉 Historischer Drawdown"

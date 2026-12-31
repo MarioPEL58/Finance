@@ -123,6 +123,8 @@ def render_ytd_analysis(
     with st.expander(
         t("ytd_analysis_title"),
         expanded=False,
+        key="exp_ytd",
+        on_change="rerun",
     ):
 
         # -----------------------------------

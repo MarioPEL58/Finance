@@ -72,6 +72,8 @@ def render_benchmark_comparison(
     with st.expander(
         t("benchmark_title"),
         expanded=False,
+        key="exp_benchmark",
+        on_change="rerun",
     ):
 
         # -----------------------------------
