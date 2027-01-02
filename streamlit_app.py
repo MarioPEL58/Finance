@@ -5,6 +5,9 @@ from services.parser import parse_portfolio
 from services.market_data import (
     load_portfolio_prices,
 )
+
+from components.view_mode import render_view_mode
+
 from services.seasonality import (
     build_monthly_dataframe,
     build_monthly_summary,
@@ -17,15 +20,16 @@ from services.monthly_statistics import build_monthly_statistics
 
 from components.analysis_controls import (render_analysis_controls,)
 
-from components.ytd_analysis import render_ytd_analysis
-from components.monthly_analysis import render_monthly_analysis
-from components.annual_highs_analysis import (render_annual_highs_analysis,)
+from components.ytd_analysis import (render_ytd_analysis, render_ytd_content,)
+from components.monthly_analysis import (render_monthly_analysis, render_monthly_content,)
+from components.annual_highs_analysis import (render_annual_highs_analysis, render_annual_highs_content,)
 
-from components.drawdown_chart import render_drawdown_chart
-from components.rolling_returns import (render_rolling_returns,)
-from components.benchmark_comparison import (render_benchmark_comparison,)
+from components.drawdown_chart import (render_drawdown_chart, render_drawdown_content,)
+from components.rolling_returns import (render_rolling_returns, render_rolling_content,)
+from components.benchmark_comparison import (render_benchmark_comparison,render_benchmark_comparison, render_benchmark_content,)
 from components.montecarlo_analysis import (
     render_montecarlo_analysis,
+    render_montecarlo_content,
 )
 
 from components.help_montecarlo import (
@@ -99,7 +103,7 @@ if "symbol_input" not in st.session_state:
     st.session_state["symbol_input"] = "MSFT"
 
 with st.expander(
-    f"🦋 {t('portfolio_builder')}",
+    f"🧩 {t('portfolio_builder')}",
     expanded=False,
 ):
 
@@ -177,8 +181,11 @@ if portfolio:
         f"</h2>",
         unsafe_allow_html=True,
     )
-    render_analysis_controls()
-    
+
+
+    # --------------------------------------------------
+    # Preparazione dati per tutte le analisi
+    # --------------------------------------------------    
     monthly_df = build_monthly_dataframe(close)
     monthly_stats = build_monthly_statistics(monthly_df)
     summary = build_monthly_summary(monthly_df)
@@ -187,40 +194,127 @@ if portfolio:
     drawdown_df = build_drawdown_dataframe(close)
     drawdown_stats = build_drawdown_statistics(close,drawdown_df,)
 
-    render_ytd_analysis(
-        close=close,
-        portfolio=portfolio,
-        symbol=symbol,
-    )
-    # -----------------------------------
-    # grafico nuovi massimi
-    # -----------------------------------
-    render_annual_highs_analysis(
-        highs_df=highs_df,
-        close=close,
-    )
+    # --------------------------------------------------
+    # Modalità di visualizzazione
+    # --------------------------------------------------
+    view_mode = render_view_mode()
 
-    render_monthly_analysis(
-        monthly_df=monthly_df,
-        cumulative_df=cumulative_df,
-        summary=summary,
-        monthly_stats=monthly_stats,
-    )
 
-    render_drawdown_chart(drawdown_df,drawdown_stats,)
-    render_rolling_returns(close)
-    render_benchmark_comparison(
-        portfolio_close=close,
-        base_currency=base_currency,
-        portfolio=portfolio,
-    )
+    if view_mode == "vertical":
 
-    # -----------------------------------
-    # Block Bootstrap Monte Carlo
-    # -----------------------------------
-    render_montecarlo_analysis(
-        close=close,
-        symbol=symbol,
-        base_currency=base_currency,
-        weekly_tickers=weekly_tickers,
-    )
+        # -----------------------------------
+        # Modalità Report
+        # -----------------------------------
+        render_analysis_controls()
+
+        render_ytd_analysis(
+            close=close,
+            portfolio=portfolio,
+            symbol=symbol,
+        )
+        # -----------------------------------
+        # grafico nuovi massimi
+        # -----------------------------------
+        render_annual_highs_analysis(
+            highs_df=highs_df,
+            close=close,
+        )
+
+        render_monthly_analysis(
+            monthly_df=monthly_df,
+            cumulative_df=cumulative_df,
+            summary=summary,
+            monthly_stats=monthly_stats,
+        )
+
+        render_drawdown_chart(drawdown_df,drawdown_stats,)
+        render_rolling_returns(close)
+        render_benchmark_comparison(
+            portfolio_close=close,
+            base_currency=base_currency,
+            portfolio=portfolio,
+        )
+
+        # -----------------------------------
+        # Block Bootstrap Monte Carlo
+        # -----------------------------------
+        render_montecarlo_analysis(
+            close=close,
+            symbol=symbol,
+            base_currency=base_currency,
+            weekly_tickers=weekly_tickers,
+        )
+    else:
+
+        # -----------------------------------
+        # Modalità Navigazione
+        # -----------------------------------
+
+        analysis_labels = {
+            "ytd": t("ytd_analysis_title"),
+            "monthly": t("monthly_analysis_title"),
+            "highs": t("annual_highs_analysis_title"),
+            "drawdown": t("drawdown_title"),
+            "rolling": t("rolling_title"),
+            "benchmark": t("benchmark_title"),
+            "montecarlo": f"🎲 {t('bootstrap_title')}",
+        }
+
+        selected_analysis = st.segmented_control(
+            t("select_analysis"),
+            options=["ytd", "monthly", "highs", "drawdown", "rolling", "benchmark", "montecarlo"],
+            default="ytd",
+            selection_mode="single",
+            required=True,
+            format_func=lambda x: analysis_labels[x],
+            key="selected_analysis_widget",
+        )
+
+        if selected_analysis == "ytd":
+
+            render_ytd_content(
+                close=close,
+                portfolio=portfolio,
+                symbol=symbol,
+            )
+
+        elif selected_analysis == "monthly":
+
+            render_monthly_content(
+                monthly_df=monthly_df,
+                cumulative_df=cumulative_df,
+                summary=summary,
+                monthly_stats=monthly_stats,
+            )
+        elif selected_analysis == "highs":
+
+            render_annual_highs_content(
+                highs_df=highs_df,
+                close=close,
+            )
+        elif selected_analysis == "drawdown":
+
+            render_drawdown_content(
+                drawdown_df=drawdown_df,
+                stats=drawdown_stats,
+            )
+        elif selected_analysis == "rolling":
+
+            render_rolling_content(close)
+
+        elif selected_analysis == "benchmark":
+
+            render_benchmark_content(
+                portfolio_close=close,
+                base_currency=base_currency,
+                portfolio=portfolio,
+            )
+            
+        elif selected_analysis == "montecarlo":
+
+            render_montecarlo_content(
+                close=close,
+                symbol=symbol,
+                base_currency=base_currency,
+                weekly_tickers=weekly_tickers,
+            )

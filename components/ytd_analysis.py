@@ -107,8 +107,119 @@ def render_month_selector():
         selected_month,
         selected_month_label,
     )
+
 # --------------------------------------------------
-# Analisi YTD
+# Contenuto analisi YTD
+# --------------------------------------------------
+
+def render_ytd_content(
+    close,
+    portfolio,
+    symbol,
+):
+
+    if close is None or close.empty:
+        return
+
+    # -----------------------------------
+    # Selettore mesi
+    # -----------------------------------
+
+    selected_month, selected_month_label = (
+        render_month_selector()
+    )
+
+    # -----------------------------------
+    # Calcolo YTD
+    # -----------------------------------
+
+    results_df = build_ytd_dataframe(
+        close,
+        selected_month,
+    )
+
+    # -----------------------------------
+    # Storico insufficiente
+    # -----------------------------------
+
+    if results_df.empty:
+
+        st.warning(
+            t(
+                "insufficient_history",
+                start=f"{close.index[0]:%d/%m/%Y}",
+            )
+        )
+
+        render_partial_performance(close)
+
+        return
+
+    # -----------------------------------
+    # KPI
+    # -----------------------------------
+
+    avg_perf = render_kpi(
+        results_df,
+        close,
+    )
+
+    # -----------------------------------
+    # Colori
+    # -----------------------------------
+
+    results_df["Colore"] = (
+        results_df["Performance"].apply(
+            lambda x: "green" if x >= 0 else "red"
+        )
+    )
+
+    # -----------------------------------
+    # Titolo grafico
+    # -----------------------------------
+
+    if len(portfolio) == 1:
+
+        ticker = portfolio[0][0]
+
+        title_name = (
+            f"{ticker} - "
+            f"{get_ticker_name(ticker)}"
+        )
+
+    elif len(portfolio) <= 3:
+
+        title_name = symbol
+
+    else:
+
+        title_name = t(
+            "portfolio_name",
+            count=len(portfolio),
+        )
+
+    # -----------------------------------
+    # Grafico YTD
+    # -----------------------------------
+
+    render_ytd_chart(
+        results_df,
+        title_name,
+        selected_month_label,
+        avg_perf,
+    )
+
+    # -----------------------------------
+    # Tabella storica
+    # -----------------------------------
+
+    render_historical_table(
+        results_df
+    )
+
+
+# --------------------------------------------------
+# Expander YTD per modalità Report
 # --------------------------------------------------
 
 def render_ytd_analysis(
@@ -127,100 +238,8 @@ def render_ytd_analysis(
         on_change="rerun",
     ):
 
-        # -----------------------------------
-        # Selettore mesi
-        # -----------------------------------
-
-        selected_month, selected_month_label = (
-            render_month_selector()
-        )
-
-        # -----------------------------------
-        # Calcolo YTD
-        # -----------------------------------
-
-        results_df = build_ytd_dataframe(
-            close,
-            selected_month,
-        )
-
-        # -----------------------------------
-        # Storico insufficiente
-        # -----------------------------------
-
-        if results_df.empty:
-
-            st.warning(
-                t(
-                    "insufficient_history",
-                    start=f"{close.index[0]:%d/%m/%Y}",
-                )
-            )
-
-            render_partial_performance(close)
-
-            return
-
-        # -----------------------------------
-        # KPI
-        # -----------------------------------
-
-        avg_perf = render_kpi(
-            results_df,
-            close,
-        )
-
-        # -----------------------------------
-        # Colori
-        # -----------------------------------
-
-        results_df["Colore"] = (
-            results_df["Performance"].apply(
-                lambda x: (
-                    "green" if x >= 0 else "red"
-                )
-            )
-        )
-
-        # -----------------------------------
-        # Titolo grafico
-        # -----------------------------------
-
-        if len(portfolio) == 1:
-
-            ticker = portfolio[0][0]
-
-            title_name = (
-                f"{ticker} - "
-                f"{get_ticker_name(ticker)}"
-            )
-
-        elif len(portfolio) <= 3:
-
-            title_name = symbol
-
-        else:
-
-            title_name = t(
-                "portfolio_name",
-                count=len(portfolio),
-            )
-
-        # -----------------------------------
-        # Grafico YTD
-        # -----------------------------------
-
-        render_ytd_chart(
-            results_df,
-            title_name,
-            selected_month_label,
-            avg_perf,
-        )
-
-        # -----------------------------------
-        # Tabella storica
-        # -----------------------------------
-
-        render_historical_table(
-            results_df
+        render_ytd_content(
+            close=close,
+            portfolio=portfolio,
+            symbol=symbol,
         )

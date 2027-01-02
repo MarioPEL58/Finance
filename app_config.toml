@@ -33,6 +33,9 @@ default_month = 12
 # HEADER
 subtitle = "Analisi della stagionalità e dei rendimenti storici"
 analysis_section_title = "📊 Analisi e strumenti"
+analysis_view_mode = "Modalità di visualizzazione"
+view_vertical = "📋 Report"
+view_horizontal = "🗂️ Navigazione"
 
 # VALUTA
 currency = "Valuta del portafoglio"
@@ -462,6 +465,9 @@ Le simulazioni utilizzano esclusivamente lo storico disponibile e non rappresent
 # HEADER
 subtitle = "Seasonality and historical returns analysis"
 analysis_section_title = "📊 Analysis and tools"
+analysis_view_mode = "View mode"
+view_vertical = "📋 Report"
+view_horizontal = "🗂️ Navigation"
 
 # CURRENCY
 currency = "Portfolio currency"
@@ -891,6 +897,9 @@ Simulations rely exclusively on available historical data and do not represent c
 # HEADER
 subtitle = "Analyse der Saisonalität und historischer Renditen"
 analysis_section_title = "📊 Analysen und Werkzeuge"
+analysis_view_mode = "Ansichtsmodus"
+view_vertical = "📋 Bericht"
+view_horizontal = "🗂️ Navigation"
 
 # WÄHRUNG
 currency = "Portfoliowährung"

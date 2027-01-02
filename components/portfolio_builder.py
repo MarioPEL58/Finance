@@ -5,6 +5,7 @@ from utils.i18n import t
 from services.portfolio_presets import (
     get_portfolio_presets,
     get_portfolio_preset,
+    format_portfolio_preset,
 )
 from services.isin import (
     is_isin,
@@ -50,7 +51,7 @@ def build_portfolio_formula(df):
 
 def render_portfolio_builder():
 
-    st.markdown(f"### 🦋 {t('builder_title')}")
+    st.markdown(f"### 🧩 {t('builder_title')}")
 
     # Versione editor
     if "portfolio_editor_version" not in st.session_state:
@@ -64,6 +65,7 @@ def render_portfolio_builder():
     selected_preset = st.selectbox(
         t("builder_preset"),
         presets,
+        format_func=format_portfolio_preset,
         key="portfolio_builder_preset",
     )
 

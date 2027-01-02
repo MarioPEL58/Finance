@@ -104,7 +104,24 @@ PORTFOLIO_PRESETS = {
         },
     ],
 }
+# -----------------------------------
+# Icone portafogli predefiniti
+# -----------------------------------
 
+PRESET_ICONS = {
+    "Golden Butterfly UCITS": "🦋",
+    "60/40 UCITS": "⚖️",
+    "All Weather UCITS": "🌦️",
+    "Momentum World UCITS": "🌍",
+    "Momentum 60/40 UCITS": "🚀",
+    "Core-Satellite Momentum UCITS": "🛰️",
+}
+
+
+def format_portfolio_preset(name):
+    """Restituisce il nome del preset con la relativa icona."""
+    icon = PRESET_ICONS.get(name, "📁")
+    return f"{icon} {name}"
 
 def get_portfolio_presets():
     return list(PORTFOLIO_PRESETS.keys())

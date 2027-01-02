@@ -9,7 +9,37 @@ from components.render_table import (
 
 
 # --------------------------------------------------
-# Analisi rendimenti mensili
+# Contenuto analisi rendimenti mensili
+# --------------------------------------------------
+
+def render_monthly_content(
+    monthly_df,
+    cumulative_df,
+    summary,
+    monthly_stats,
+):
+
+    # -----------------------------------
+    # Heatmap rendimenti mensili
+    # -----------------------------------
+
+    render_monthly_heatmap(
+        monthly_df,
+        cumulative_df,
+        summary,
+    )
+
+    # -----------------------------------
+    # Statistiche mensili
+    # -----------------------------------
+
+    render_monthly_statistics(
+        monthly_stats
+    )
+
+
+# --------------------------------------------------
+# Expander analisi rendimenti mensili
 # --------------------------------------------------
 
 def render_monthly_analysis(
@@ -26,20 +56,9 @@ def render_monthly_analysis(
         on_change="rerun",
     ):
 
-        # -----------------------------------
-        # Heatmap rendimenti mensili
-        # -----------------------------------
-
-        render_monthly_heatmap(
-            monthly_df,
-            cumulative_df,
-            summary,
-        )
-
-        # -----------------------------------
-        # Statistiche mensili
-        # -----------------------------------
-
-        render_monthly_statistics(
-            monthly_stats
+        render_monthly_content(
+            monthly_df=monthly_df,
+            cumulative_df=cumulative_df,
+            summary=summary,
+            monthly_stats=monthly_stats,
         )

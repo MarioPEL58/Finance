@@ -7,7 +7,33 @@ from components.highs_scatter import render_highs_scatter
 
 
 # --------------------------------------------------
-# Analisi nuovi massimi annuali
+# Contenuto analisi nuovi massimi annuali
+# --------------------------------------------------
+
+def render_annual_highs_content(
+    highs_df,
+    close,
+):
+
+    # -----------------------------------
+    # Grafico nuovi massimi per mese
+    # -----------------------------------
+
+    render_highs_chart(
+        highs_df
+    )
+
+    # -----------------------------------
+    # Scatter nuovi massimi annuali
+    # -----------------------------------
+
+    render_highs_scatter(
+        close
+    )
+
+
+# --------------------------------------------------
+# Expander analisi nuovi massimi annuali
 # --------------------------------------------------
 
 def render_annual_highs_analysis(
@@ -22,18 +48,7 @@ def render_annual_highs_analysis(
         on_change="rerun",
     ):
 
-        # -----------------------------------
-        # Grafico nuovi massimi per mese
-        # -----------------------------------
-
-        render_highs_chart(
-            highs_df
-        )
-
-        # -----------------------------------
-        # Scatter nuovi massimi annuali
-        # -----------------------------------
-
-        render_highs_scatter(
-            close
+        render_annual_highs_content(
+            highs_df=highs_df,
+            close=close,
         )

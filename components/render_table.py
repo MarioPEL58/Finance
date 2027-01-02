@@ -66,6 +66,11 @@ def render_monthly_heatmap(
         if table_view == "Mensile"
         else cumulative_df
     )
+    # Anni in ordine decrescente: più recenti in alto
+    selected_df = selected_df.sort_values(
+        by="Anno",
+        ascending=False,
+    ).copy()
 
     data_columns = [
         col
