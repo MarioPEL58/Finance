@@ -14,6 +14,7 @@ EXPANDER_KEYS = [
     "exp_drawdown",
     "exp_rolling",
     "exp_benchmark",
+    "exp_montecarlo",
 ]
 
 

@@ -15,9 +15,6 @@ from services.seasonality import (
 )
 from services.monthly_statistics import build_monthly_statistics
 
-from services.bootstrap import (
-    simulate_block_bootstrap
-)
 from components.analysis_controls import (render_analysis_controls,)
 
 from components.ytd_analysis import render_ytd_analysis
@@ -27,11 +24,10 @@ from components.annual_highs_analysis import (render_annual_highs_analysis,)
 from components.drawdown_chart import render_drawdown_chart
 from components.rolling_returns import (render_rolling_returns,)
 from components.benchmark_comparison import (render_benchmark_comparison,)
-
-from components.bootstrap_chart import (
-    render_bootstrap_chart,
-    render_bootstrap_paths,
+from components.montecarlo_analysis import (
+    render_montecarlo_analysis,
 )
+
 from components.help_montecarlo import (
     render_help_montecarlo,
 )
@@ -175,6 +171,12 @@ if portfolio:
         )
     )
 
+    st.markdown(
+        f"<h2 style='text-align: center;'>"
+        f"{t('analysis_section_title')}"
+        f"</h2>",
+        unsafe_allow_html=True,
+    )
     render_analysis_controls()
     
     monthly_df = build_monthly_dataframe(close)
@@ -216,147 +218,9 @@ if portfolio:
     # -----------------------------------
     # Block Bootstrap Monte Carlo
     # -----------------------------------
-
-    st.markdown(f"### {t('bootstrap_title')}")
-
-    # -----------------------------------
-    # Warning cumulativo
-    # -----------------------------------
-
-    if weekly_tickers:
-
-        ticker_list = ", ".join(
-            f"{ticker} ({gap:.0f} {t('days_label')})"
-            for ticker, gap in weekly_tickers
-        )
-
-        st.warning(
-            t(
-                "weekly_warning",
-                tickers=ticker_list,
-            )
-        )
-
-    render_help_montecarlo()
-
-    n_simulations = st.number_input(
-        t("simulations"),
-        min_value=100,
-        max_value=20000,
-        value=5000,
-        step=500,
-        help=t("mc_help_simulations"),
+    render_montecarlo_analysis(
+        close=close,
+        symbol=symbol,
+        base_currency=base_currency,
+        weekly_tickers=weekly_tickers,
     )
-
-    block_size = st.number_input(
-        t("block_size"),
-        min_value=1,
-        max_value=252,
-        value=20,
-        step=1,
-        help=t("mc_help_blocks"),
-    )
-
-    n_days = st.number_input(
-        t("horizon"),
-        min_value=20,
-        max_value=2520,
-        value=252,
-        step=20,
-        help=t("mc_help_horizon"),
-    )
-    years_simulated = n_days / 252
-
-    st.caption(
-        t(
-            "simulation_summary",
-            days=n_days,
-            years=years_simulated,
-            blocks=block_size,
-            simulations=n_simulations,
-        )
-    )
-
-    # -----------------------------------
-    # Block Bootstrap Monte Carlo
-    # -----------------------------------
-
-    # Identifica i dati e i parametri della simulazione
-    bootstrap_signature = (
-        symbol,
-        base_currency,
-        close.index[0],
-        close.index[-1],
-        len(close),
-        int(n_simulations),
-        int(block_size),
-        int(n_days),
-    )
-
-    # Recupera la simulazione precedente
-    bootstrap_result = st.session_state.get(
-        "bootstrap_result"
-    )
-
-    # Se cambiano ticker, dati o parametri,
-    # non mostrare risultati della vecchia simulazione
-    if (
-        bootstrap_result is not None
-        and bootstrap_result["signature"] != bootstrap_signature
-    ):
-
-        st.session_state["bootstrap_result"] = None
-
-    # -----------------------------------
-    # Avvio simulazione
-    # -----------------------------------
-
-    if st.button(
-        t("run_simulation"),
-        type="primary",
-    ):
-
-        try:
-
-            with st.spinner(
-                t("simulation_running")
-            ):
-
-                paths_df, final_returns = simulate_block_bootstrap(
-                    close=close,
-                    n_simulations=int(n_simulations),
-                    block_size=int(block_size),
-                    n_days=int(n_days),
-                )
-
-            # Salva i risultati
-            st.session_state["bootstrap_result"] = {
-                "signature": bootstrap_signature,
-                "paths_df": paths_df,
-                "final_returns": final_returns,
-                "n_days": int(n_days),
-            }
-
-            st.success(t("simulation_completed"))
-
-        except ValueError as e:
-
-            st.error(str(e))
-
-    # -----------------------------------
-    # Visualizzazione persistente
-    # -----------------------------------
-
-    bootstrap_result = st.session_state.get(
-        "bootstrap_result"
-    )
-
-    if bootstrap_result is not None:
-
-        render_bootstrap_chart(
-            bootstrap_result["final_returns"],
-            n_days=bootstrap_result["n_days"],
-        )
-        render_bootstrap_paths(
-            bootstrap_result["paths_df"]
-        )
